@@ -681,69 +681,6 @@
       return isNegative ? -Math.abs(rounded) : rounded;
     }
 
-    function parseDateTimestampLoose(str) {
-      const s = String(str || "").trim();
-      if (!s) return 0;
-
-      // Match DD/MM/YYYY or DD-MM-YYYY (with optional HH:MM[:SS])
-      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})(?:[\/\-](\d{2,4}))?(?:\s+(\d{1,2}):(\d{2})(?::(\d{2}))?)?$/);
-      if (dmy) {
-        const day = parseInt(dmy[1], 10);
-        const month = parseInt(dmy[2], 10) - 1;
-        let year = dmy[3] ? parseInt(dmy[3], 10) : new Date().getFullYear();
-        if (year < 100) year += 2000;
-        const hh = dmy[4] ? parseInt(dmy[4], 10) : 0;
-        const mm = dmy[5] ? parseInt(dmy[5], 10) : 0;
-        const ss = dmy[6] ? parseInt(dmy[6], 10) : 0;
-        const t = new Date(year, month, day, hh, mm, ss).getTime();
-        return Number.isFinite(t) ? t : 0;
-      }
-
-      // Match YYYY-MM-DD or YYYY/MM/DD (with optional HH:MM[:SS])
-      const ymd = s.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})(?:[T\s]+(\d{1,2}):(\d{2})(?::(\d{2}))?)?/);
-      if (ymd) {
-        const year = parseInt(ymd[1], 10);
-        const month = parseInt(ymd[2], 10) - 1;
-        const day = parseInt(ymd[3], 10);
-        const hh = ymd[4] ? parseInt(ymd[4], 10) : 0;
-        const mm = ymd[5] ? parseInt(ymd[5], 10) : 0;
-        const ss = ymd[6] ? parseInt(ymd[6], 10) : 0;
-        const t = new Date(year, month, day, hh, mm, ss).getTime();
-        return Number.isFinite(t) ? t : 0;
-      }
-
-      // Match "30 Nov 2026" / "30 Des 2026"
-      const monthNames = {
-        jan: 0, januari: 0,
-        feb: 1, februari: 1,
-        mar: 2, maret: 2,
-        apr: 3, april: 3,
-        mei: 4, may: 4,
-        jun: 5, juni: 5,
-        jul: 6, juli: 6,
-        agu: 7, aug: 7, agustus: 7,
-        sep: 8, september: 8,
-        okt: 9, oct: 9, oktober: 9,
-        nov: 10, november: 10,
-        des: 11, dec: 11, desember: 11
-      };
-      const dMonY = s.match(/^(\d{1,2})\s+([A-Za-z]{3,9})(?:\s+(\d{2,4}))?$/);
-      if (dMonY) {
-        const day = parseInt(dMonY[1], 10);
-        const mKey = dMonY[2].toLowerCase();
-        const month = monthNames[mKey];
-        if (month !== undefined) {
-          let year = dMonY[3] ? parseInt(dMonY[3], 10) : new Date().getFullYear();
-          if (year < 100) year += 2000;
-          const t = new Date(year, month, day).getTime();
-          return Number.isFinite(t) ? t : 0;
-        }
-      }
-
-      const parsed = Date.parse(s);
-      return Number.isFinite(parsed) ? parsed : 0;
-    }
-
     function normalizeCategoryKey(name) {
       return String(name || "")
         .toLowerCase()
@@ -899,7 +836,6 @@
               id: 500 + i,
               seq: i + 1,
               rowIdx: i,
-              ts: parseDateTimestampLoose(c0),
               title: ket || c1,
               cat: c1,
               amount: -nominal,
@@ -1041,7 +977,6 @@
             id: item.id || idx + 1,
             seq: parseNumberLoose(item.seq, idx + 1),
             rowIdx: idx,
-            ts: parseDateTimestampLoose(item.tanggal || item.meta || metaStr),
             title: String(item.title || item.keterangan || item.kategori || "Transaksi"),
             cat: String(item.cat || item.kategori || "Umum"),
             amount: -Math.abs(parseNumberLoose(item.amount ?? item.nominal, 0)),
@@ -1646,27 +1581,22 @@
         `;
       }).join("");
 
-      const logsWithIdx = p.recentLogs.map((item, idx) => ({
-        item,
-        idx,
-        ts: item.ts || parseDateTimestampLoose(item.meta) || 0,
-        rowIdx: item.rowIdx !== undefined ? item.rowIdx : idx,
-        seqVal: item.seq !== undefined ? item.seq : idx
-      }));
-      const validTs = logsWithIdx.filter(x => x.ts > 0);
-      const isNewestAtTopInSheet = validTs.length >= 2 && validTs[0].ts > validTs[validTs.length - 1].ts;
-
-      const latestLogs = logsWithIdx
+      const latestLogs = [...p.recentLogs]
+        .map((item, idx) => ({
+          item,
+          idx,
+          rowNum: item.rowIdx !== undefined ? item.rowIdx : (item.seq !== undefined ? item.seq : idx)
+        }))
         .sort((a, b) => {
-          if (b.ts !== a.ts) return b.ts - a.ts;
-          if (isNewestAtTopInSheet) return a.rowIdx - b.rowIdx;
-          if (b.rowIdx !== a.rowIdx) return b.rowIdx - a.rowIdx;
-          return b.seqVal - a.seqVal;
+          if (b.rowNum !== a.rowNum) return b.rowNum - a.rowNum;
+          return b.idx - a.idx;
         })
         .map(x => x.item);
 
       const latestItem = latestLogs[0];
-      document.getElementById("p-tx-count").textContent = latestItem ? latestItem.meta : `${latestLogs.length} log`;
+      document.getElementById("p-tx-count").textContent = latestItem
+        ? `${latestItem.cat} • ${latestItem.meta}`
+        : `${latestLogs.length} log`;
 
       const txEl = document.getElementById("p-recent-tx");
       txEl.innerHTML = latestLogs.map((t, i) => {
