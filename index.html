@@ -326,7 +326,7 @@
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
             <h2 class="text-xs font-bold text-white">Sisa Tagihan Member Aktif</h2>
-            <p class="text-[10px] text-slate-400">Member lunas tidak ditampilkan</p>
+            <p class="text-[10px] text-slate-400">Yang sudah lunas otomatis tidak ditampilkan</p>
           </div>
           <span id="l-active-count" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-champagne/15 text-champagne tabular-nums shrink-0">7 aktif</span>
         </div>
@@ -688,6 +688,12 @@
         .trim();
     }
 
+    function isPaidOffStatus(statusStr) {
+      const s = String(statusStr || "").trim().toLowerCase();
+      if (!s) return false;
+      return /\blunas\b/.test(s) && !/belum\s+lunas/.test(s);
+    }
+
     function isLikelyDateString(str) {
       const s = String(str || "").trim();
       if (!s) return false;
@@ -1035,7 +1041,7 @@
           const paid = parseNumberLoose(r[5], 0);
           const sisaCell = r[6] !== undefined && r[6] !== "" ? parseNumberLoose(r[6], Math.max(0, bill - paid)) : Math.max(0, bill - paid);
           const rawStatus = String(r[7] || (sisaCell <= 0 && bill > 0 ? "Lunas" : "Belum lunas")).trim();
-          const isLunas = (/lunas/i.test(rawStatus) && !/belum/i.test(rawStatus)) || (bill > 0 && sisaCell <= 0);
+          const isLunas = isPaidOffStatus(rawStatus) || (bill > 0 && sisaCell <= 0);
 
           if (principal > 0 || bill > 0) {
             parsedMembers.push({
@@ -1045,7 +1051,7 @@
               principal,
               bill,
               due,
-              paid: isLunas ? bill : paid,
+              paid: isLunas ? Math.max(paid, bill) : paid,
               status: isLunas ? "Lunas" : "Belum lunas"
             });
           }
@@ -1058,7 +1064,7 @@
           const monthly = parseNumberLoose(r[3], 0);
           const totalPay = parseNumberLoose(r[5], monthly * tenor);
           const fee = parseNumberLoose(r[6], Math.max(0, totalPay - principal));
-          const remaining = parseNumberLoose(r[7], totalPay);
+          const remaining = Math.max(0, parseNumberLoose(r[7], totalPay));
           const endDue = String(r[8] || "12 Feb 2027").trim();
 
           if (principal > 0) {
@@ -1098,16 +1104,17 @@
 
       if (parsedMembers.length > 0) {
         next.members = parsedMembers;
-        const active = parsedMembers.filter(m => m.status !== "Lunas" && Math.max(0, m.bill - m.paid) > 0);
+        const active = parsedMembers.filter(m => !isPaidOffStatus(m.status) && Math.max(0, m.bill - m.paid) > 0);
         next.remainingReceivable = active.reduce((sum, m) => sum + Math.max(0, m.bill - m.paid), 0);
         next.activeMemberPrincipal = active.reduce((sum, m) => sum + m.principal, 0);
       }
 
       if (parsedPinjols.length > 0) {
         next.pinjolLoans = parsedPinjols;
+        const activePinjols = parsedPinjols.filter(p => (Number(p.remaining) || 0) > 0);
         next.pinjolDisbursed = parsedPinjols.reduce((sum, p) => sum + p.principal, 0);
-        next.monthlyInstallment = parsedPinjols.reduce((sum, p) => sum + p.monthly, 0);
-        next.pinjolTotalPayable = parsedPinjols.reduce((sum, p) => sum + p.remaining, 0);
+        next.monthlyInstallment = activePinjols.reduce((sum, p) => sum + p.monthly, 0);
+        next.pinjolTotalPayable = activePinjols.reduce((sum, p) => sum + p.remaining, 0);
         next.pinjolFee = parsedPinjols.reduce((sum, p) => sum + p.fee, 0);
       }
 
@@ -1136,6 +1143,7 @@
           const bill = parseNumberLoose(m.bill ?? m.tagihan, 0);
           const paid = parseNumberLoose(m.paid ?? m.terbayar, 0);
           const rawStatus = String(m.status || (paid >= bill && bill > 0 ? "Lunas" : "Belum lunas"));
+          const lunas = isPaidOffStatus(rawStatus) || (bill > 0 && paid >= bill);
           return {
             id: m.id || idx + 1,
             date: String(m.date || m.tanggal || "-"),
@@ -1143,8 +1151,8 @@
             principal: parseNumberLoose(m.principal ?? m.pokok, 0),
             bill,
             due: String(m.due || m.tempo || "-"),
-            paid,
-            status: /lunas/i.test(rawStatus) && !/belum/i.test(rawStatus) ? "Lunas" : "Belum lunas"
+            paid: lunas ? Math.max(paid, bill) : paid,
+            status: lunas ? "Lunas" : "Belum lunas"
           };
         });
       }
@@ -1157,7 +1165,7 @@
           monthly: parseNumberLoose(pj.monthly, 0),
           totalPay: parseNumberLoose(pj.totalPay, 0),
           fee: parseNumberLoose(pj.fee, 0),
-          remaining: parseNumberLoose(pj.remaining, 0),
+          remaining: Math.max(0, parseNumberLoose(pj.remaining ?? pj.sisa, 0)),
           endDue: String(pj.endDue || "12 Feb 2027")
         }));
       }
@@ -1450,21 +1458,35 @@
     }
 
     function getActiveUnpaidMembers() {
-      return appState.data.loan.members.filter(m => {
-        const rem = Math.max(0, m.bill - m.paid);
-        return m.status !== "Lunas" && rem > 0;
+      return (appState.data.loan.members || []).filter(m => {
+        if (isPaidOffStatus(m.status)) return false;
+        const bill = Number(m.bill) || 0;
+        const paid = Number(m.paid) || 0;
+        const rem = Math.max(0, bill - paid);
+        return rem > 0;
+      });
+    }
+
+    function getActivePinjolLoans() {
+      return (appState.data.loan.pinjolLoans || []).filter(pj => {
+        const rem = Number(pj.remaining) || 0;
+        return rem > 0;
       });
     }
 
     function computeLoanSummary() {
       const l = appState.data.loan;
       const activeMembers = getActiveUnpaidMembers();
+      const activePinjols = getActivePinjolLoans();
       const remainingReceivable = activeMembers.reduce((sum, m) => sum + Math.max(0, m.bill - m.paid), 0);
-      const freeCashAfterInstallment = l.cashOnHand - l.pinjolTotalPayable;
+      const activePinjolTotal = activePinjols.reduce((sum, pj) => sum + Math.max(0, pj.remaining || 0), 0);
+      const freeCashAfterInstallment = l.cashOnHand - activePinjolTotal;
       const desProj = l.projection.find(x => x.month.startsWith("Des")) || l.projection[1] || { status: "Aman" };
       return {
         activeMembers,
+        activePinjols,
         remainingReceivable,
+        activePinjolTotal,
         freeCashAfterInstallment,
         desStatus: desProj.status
       };
@@ -1624,7 +1646,7 @@
 
       document.getElementById("l-cash-hero").textContent = formatRp(l.cashOnHand);
       document.getElementById("l-receivable-mini").textContent = formatRp(s.remainingReceivable);
-      document.getElementById("l-payable-mini").textContent = formatRp(l.pinjolTotalPayable);
+      document.getElementById("l-payable-mini").textContent = formatRp(s.activePinjolTotal);
 
       const freeEl = document.getElementById("l-free-mini");
       freeEl.textContent = formatRp(s.freeCashAfterInstallment);
@@ -1723,7 +1745,7 @@
 
       if (menuKey === "due-radar") {
         const active = getActiveUnpaidMembers();
-        const pinjols = appState.data.loan.pinjolLoans || [];
+        const pinjols = getActivePinjolLoans();
         openDrawer("Jatuh Tempo Member Aktif & Pinjol (Pjmn fix)", `
           <div class="space-y-2 max-h-56 overflow-y-auto scroll-slim pr-1">
             ${active.length === 0
@@ -1739,13 +1761,16 @@
               `).join("")
             }
             <div class="pt-1 border-t border-white/10">
-              <p class="text-[10px] font-semibold text-slate-300 mb-1">Pinjol (6 kontrak &bull; 3 bln s/d 12 Feb 2027)</p>
-              ${pinjols.map(pj => `
-                <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 py-0.5 tabular-nums">
-                  <span>Pokok ${formatRp(pj.principal)} (${formatRp(pj.monthly)}/bln)</span>
-                  <span class="text-coral font-semibold">Sisa ${formatRp(pj.remaining)}</span>
-                </div>
-              `).join("")}
+              <p class="text-[10px] font-semibold text-slate-300 mb-1">Pinjol Aktif (${pinjols.length} kontrak &bull; 3 bln s/d 12 Feb 2027)</p>
+              ${pinjols.length === 0
+                ? `<p class="text-slate-400 text-[10px]">Semua kontrak pinjol sudah lunas.</p>`
+                : pinjols.map(pj => `
+                  <div class="flex items-center justify-between gap-2 text-[10px] text-slate-400 py-0.5 tabular-nums">
+                    <span>Pokok ${formatRp(pj.principal)} (${formatRp(pj.monthly)}/bln)</span>
+                    <span class="text-coral font-semibold">Sisa ${formatRp(pj.remaining)}</span>
+                  </div>
+                `).join("")
+              }
             </div>
           </div>
         `);
@@ -1785,7 +1810,7 @@
           `Sisa Anggaran: ${formatRp(pSum.remainingBudget)} (Anggaran ${formatRp(pSum.effectiveBudget)} | Terpakai ${formatRp(pSum.totalSpent)})`,
           `[Pjmn fix]`,
           `Kas di Tangan: ${formatRp(l.cashOnHand)} | Sisa Piutang Member: ${formatRp(lSum.remainingReceivable)} (${lSum.activeMembers.length} aktif)`,
-          `Sisa Pinjol: ${formatRp(l.pinjolTotalPayable)} | Kas Bisa Diputar: ${formatRp(lSum.freeCashAfterInstallment)} | Est. Untung: ${formatRp(l.netProfit)}`
+          `Sisa Pinjol: ${formatRp(lSum.activePinjolTotal)} | Kas Bisa Diputar: ${formatRp(lSum.freeCashAfterInstallment)} | Est. Untung: ${formatRp(l.netProfit)}`
         ].join("\n");
 
         openDrawer("Ringkasan Pantauan (Read-Only)", `
