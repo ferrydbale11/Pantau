@@ -719,19 +719,19 @@
 
       const c0 = String(cells[0] || "").trim().toLowerCase();
       const c1 = String(cells[1] || "").trim().toLowerCase();
+      const rekapExactOrPrefix = [
+        "kategori", "tanggal", "tgl", "tanggal pinjam", "tanggal cair",
+        "bulan", "total", "total anggaran", "total terpakai", "sisa anggaran",
+        "sisa dana", "gaji / total anggaran", "pemasukan lain", "rekap",
+        "periode berjalan", "tgl gajian", "ubah tgl gajian"
+      ];
       if (
-        c0 === "kategori" ||
-        c0 === "tanggal" ||
-        c0 === "tgl" ||
-        c0 === "tanggal pinjam" ||
-        c0 === "tanggal cair" ||
-        c0 === "bulan" ||
-        c0 === "total" ||
-        c0 === "total anggaran" ||
+        rekapExactOrPrefix.some(p => c0 === p || c0.startsWith(p + " ") || c0.startsWith(p + ":") || c0.startsWith(p + " (")) ||
         c1 === "kategori" ||
         c1 === "nama" ||
         c1 === "anggaran" ||
-        c1 === "anggaran (rp)"
+        c1 === "anggaran (rp)" ||
+        /^(nov|des|dec|jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct)\s+\d{2,4}$/i.test(c0)
       ) {
         return true;
       }
@@ -841,13 +841,23 @@
       }
 
       if (budgetRows.length > 0) {
-        next.categories = budgetRows;
-        const sumBudget = budgetRows.reduce((acc, c) => acc + c.budget, 0);
-        if (sumBudget > 0) {
-          next.salaryBudget = sumBudget;
-        } else if (next.salaryBudget <= 0) {
-          next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
+        const filteredBudgetRows = budgetRows.filter(c => {
+          const low = normalizeCategoryKey(c.name);
+          return !(
+            low === "total" ||
+            low.startsWith("total ") ||
+            low.startsWith("sisa ") ||
+            low.startsWith("gaji") ||
+            low.includes("pemasukan") ||
+            low.includes("periode") ||
+            low.includes("gajian") ||
+            /^(nov|des|dec|jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct)\s+\d{2,4}$/i.test(low)
+          );
+        });
+        if (filteredBudgetRows.length > 0) {
+          next.categories = filteredBudgetRows;
         }
+        next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
       }
 
       if (txRows.length > 0) {
@@ -881,9 +891,7 @@
           });
 
           next.categories = baseCats;
-          if (next.salaryBudget <= 0) {
-            next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
-          }
+          next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
         }
       }
     }
@@ -911,7 +919,18 @@
         const cleanCats = src.categories
           .filter(c => {
             const nm = String(c.name || c.kategori || "").trim().toLowerCase();
-            return nm && nm !== "kategori" && nm !== "total" && nm !== "total anggaran";
+            if (!nm) return false;
+            return !(
+              nm === "kategori" ||
+              nm === "total" ||
+              nm.startsWith("total ") ||
+              nm.startsWith("sisa ") ||
+              nm.startsWith("gaji") ||
+              nm.includes("pemasukan") ||
+              nm.includes("periode") ||
+              nm.includes("gajian") ||
+              /^(nov|des|dec|jan|feb|mar|apr|mei|may|jun|jul|agu|aug|sep|okt|oct)\s+\d{2,4}$/i.test(nm)
+            );
           })
           .map((c, idx) => {
             const name = String(c.name || c.kategori || `Pos ${idx + 1}`).trim();
@@ -927,8 +946,7 @@
 
         if (cleanCats.length > 0) {
           next.categories = cleanCats;
-          const totalB = cleanCats.reduce((acc, c) => acc + c.budget, 0);
-          if (totalB > 0) next.salaryBudget = totalB;
+          next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
         }
       }
 
@@ -1398,7 +1416,7 @@
 
     function computePersonalSummary() {
       const p = appState.data.personal;
-      const effectiveBudget = p.salaryBudget > 0 ? p.salaryBudget : ORIGINAL_DATA.personal.salaryBudget;
+      const effectiveBudget = ORIGINAL_DATA.personal.salaryBudget;
       const totalSpent = p.categories.reduce((acc, c) => acc + c.spent, 0);
       const remainingBudget = effectiveBudget - totalSpent;
       const remPct = effectiveBudget > 0 ? Math.min(100, Math.max(0, (remainingBudget / effectiveBudget) * 100)) : 0;
