@@ -105,7 +105,6 @@
   </style>
 </head>
 <body class="pb-20 selection:bg-sage/30 selection:text-white">
-  <!-- Notifikasi Toast (Tidak menghalangi klik) -->
   <div id="toast-box" class="fixed top-3 left-1/2 -translate-x-1/2 z-50 w-[92%] max-w-md pointer-events-none hidden">
     <div id="toast-inner" class="panel-card rounded-2xl px-3.5 py-2.5 flex items-center gap-2.5 text-xs border border-champagne/30">
       <span id="toast-dot" class="w-2 h-2 rounded-full bg-sage shrink-0"></span>
@@ -117,7 +116,6 @@
   </div>
 
   <div class="max-w-md mx-auto px-3.5 pt-3 space-y-2.5">
-    <!-- Header Ringkas & Status Sinkronisasi -->
     <header class="space-y-1.5">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-2 min-w-0">
@@ -174,7 +172,6 @@
       </div>
     </header>
 
-    <!-- Pemisah Tegas 2 Sumber Kas (Menonjolkan Sisa Uang) -->
     <section class="grid grid-cols-2 gap-2" aria-label="Pilihan Sumber Kas">
       <button type="button" id="pill-personal"
         class="tab-pill-active rounded-2xl p-2.5 text-left border transition">
@@ -183,7 +180,7 @@
           <span class="px-1.5 py-0.5 rounded bg-black/30 text-[9px] text-sage">v4</span>
         </div>
         <p id="pill-personal-val" class="text-sm font-extrabold text-sage mt-0.5 tabular-nums">Rp 1.263.000</p>
-        <p class="text-[10px] text-slate-300/80 truncate">Anggaran Rp 4.000.000</p>
+        <p id="pill-personal-sub" class="text-[10px] text-slate-300/80 truncate">Anggaran Rp 4.000.000</p>
       </button>
 
       <button type="button" id="pill-loan"
@@ -193,11 +190,10 @@
           <span class="px-1.5 py-0.5 rounded bg-black/30 text-[9px] text-champagne">Pjmn fix</span>
         </div>
         <p id="pill-loan-val" class="text-sm font-extrabold text-champagne mt-0.5 tabular-nums">Rp 692.000</p>
-        <p class="text-[10px] text-slate-400 truncate">Piutang Rp 6.888.000</p>
+        <p id="pill-loan-sub" class="text-[10px] text-slate-400 truncate">Piutang Rp 6.888.000</p>
       </button>
     </section>
 
-    <!-- Panel Pantauan Tambahan (Read-Only) -->
     <section id="inline-drawer" class="hidden panel-card rounded-2xl p-3 space-y-2.5 border border-champagne/30">
       <div class="flex items-center justify-between gap-2">
         <div class="flex items-center gap-1.5 min-w-0">
@@ -214,7 +210,6 @@
       <div id="drawer-body" class="text-xs space-y-2"></div>
     </section>
 
-    <!-- SISI KIRI / DOMPET PRIBADI (Keuangan_Pintasan_v4) -->
     <section id="view-personal" class="space-y-2.5" aria-label="Dompet Pribadi Keuangan_Pintasan_v4">
       <div class="hero-card rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-start justify-between gap-2">
@@ -254,7 +249,6 @@
         </div>
       </div>
 
-      <!-- 12 Kategori Anggaran (Menonjolkan Sisa per Kategori + Ringkasan SVG) -->
       <div class="panel-card rounded-2xl p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
@@ -270,7 +264,6 @@
         </div>
       </div>
 
-      <!-- Daftar Transaksi (Terbaru di Paling Atas) -->
       <div class="panel-card rounded-2xl p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div class="flex items-center gap-1.5">
@@ -283,7 +276,6 @@
       </div>
     </section>
 
-    <!-- SISI KANAN / KAS PERPUTARAN PINJAMAN & PINJOL (Pjmn fix) -->
     <section id="view-loan" class="hidden space-y-2.5" aria-label="Kas Perputaran Pinjaman Pjmn fix">
       <div class="hero-card rounded-2xl p-3.5 space-y-2.5">
         <div class="flex items-start justify-between gap-2">
@@ -318,20 +310,18 @@
         </div>
       </div>
 
-      <!-- Perputaran Bulanan Nov 2026 – Okt 2027 (SVG Sparkline + Tabel Scroll) -->
       <div class="panel-card rounded-2xl p-3 space-y-2">
         <div class="flex items-center justify-between gap-2">
           <div>
             <h2 class="text-xs font-bold text-white">Perputaran Bulanan (Nov 2026 – Okt 2027)</h2>
             <p class="text-[10px] text-slate-400">Sisa saldo akhir &amp; status cicilan bulanan</p>
           </div>
-          <span id="l-proj-badge" class="text-[10px] font-semibold text-sage shrink-0">Des 26 Aman</span>
+          <span id="l-proj-badge" class="text-[10px] font-semibold text-sage shrink-0">Des 26: Aman</span>
         </div>
         <div id="l-spark-svg-wrap" class="w-full h-20 rounded-xl bg-black/25 border border-white/5 px-1.5 py-1 flex items-center justify-center"></div>
         <div id="l-proj-table" class="max-h-32 overflow-y-auto scroll-slim pr-1 divide-y divide-white/5 text-[10px] tabular-nums"></div>
       </div>
 
-      <!-- Pinjaman Member Aktif (Yang Sudah Lunas Disembunyikan, Read-Only) -->
       <div class="panel-card rounded-2xl p-3">
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
@@ -345,7 +335,6 @@
     </section>
   </div>
 
-  <!-- Tombol Navigasi Bawah Khusus Pantauan (Read-Only, Tanpa Tambah / Edit / Ubah) -->
   <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#121917]/95 backdrop-blur-md border-t border-white/10" aria-label="Menu Pantauan">
     <div class="max-w-md mx-auto px-2 py-1.5 grid grid-cols-4 gap-1">
       <button type="button" data-menu="sisa-kategori"
@@ -392,34 +381,91 @@
   </nav>
 
   <script>
-    /**
-     * Data acuan awal yang terpisah tegas antara:
-     * 1. personal -> Keuangan_Pintasan_v4 (05 Nov 2026 – 04 Des 2026)
-     * 2. loan -> Pjmn fix (kas di tangan, piutang member aktif, sisa cicilan pinjol, proyeksi bulanan)
-     */
     const ORIGINAL_DATA = {
       personal: {
-        period: "—",
-        salaryBudget: 0,
+        period: "05 Nov 2026 – 04 Des 2026",
+        salaryBudget: 4000000,
         otherIncome: 0,
         otherIncomeUsed: 0,
-        txCount: 0,
-        categories: [],
-        recentLogs: []
+        txCount: 91,
+        categories: [
+          { id: "kos", name: "Kos", budget: 270000, spent: 270000 },
+          { id: "kendaraan", name: "Kendaraan + oli", budget: 200000, spent: 190000 },
+          { id: "internet", name: "Paket data internet", budget: 150000, spent: 150000 },
+          { id: "sarapan", name: "Sarapan/gorengan", budget: 150000, spent: 106000 },
+          { id: "siang", name: "Makan siang", budget: 450000, spent: 296000 },
+          { id: "malam", name: "Makan malam", budget: 600000, spent: 462000 },
+          { id: "kopi", name: "Kopi", budget: 300000, spent: 220000 },
+          { id: "tabungan", name: "Tabungan", budget: 800000, spent: 0 },
+          { id: "darurat", name: "Dana darurat", budget: 300000, spent: 300000 },
+          { id: "hiburan", name: "Hiburan/nongkrong/PS", budget: 300000, spent: 263000 },
+          { id: "pribadi", name: "Keperluan pribadi", budget: 200000, spent: 200000 },
+          { id: "cadangan", name: "Dana cadangan", budget: 280000, spent: 280000 }
+        ],
+        recentLogs: [
+          { id: 101, seq: 91, title: "Makan malam", cat: "Makan malam", amount: -20000, meta: "30/11/2026" },
+          { id: 102, seq: 90, title: "Makan siang", cat: "Makan siang", amount: -20000, meta: "29/11/2026" },
+          { id: 103, seq: 89, title: "Makan siang", cat: "Makan siang", amount: -43000, meta: "29/11/2026" },
+          { id: 104, seq: 88, title: "Makan malam", cat: "Makan malam", amount: -50000, meta: "29/11/2026" },
+          { id: 105, seq: 87, title: "Kendaraan + oli", cat: "Kendaraan + oli", amount: -30000, meta: "28/11/2026" },
+          { id: 106, seq: 86, title: "Makan siang", cat: "Makan siang", amount: -1000, meta: "27/11/2026" },
+          { id: 107, seq: 85, title: "Makan malam", cat: "Makan malam", amount: -1000, meta: "26/11/2026" },
+          { id: 108, seq: 84, title: "Sarapan/gorengan", cat: "Sarapan/gorengan", amount: -6000, meta: "26/11/2026" },
+          { id: 109, seq: 83, title: "Makan malam", cat: "Makan malam", amount: -10000, meta: "24/11/2026" },
+          { id: 110, seq: 82, title: "Makan malam", cat: "Makan malam", amount: -10000, meta: "22/11/2026" },
+          { id: 111, seq: 81, title: "Dana cadangan", cat: "Dana cadangan", amount: -66000, meta: "21/11/2026" },
+          { id: 112, seq: 80, title: "Makan malam", cat: "Makan malam", amount: -10000, meta: "21/11/2026" },
+          { id: 113, seq: 79, title: "Kendaraan + oli", cat: "Kendaraan + oli", amount: -35000, meta: "21/11/2026" },
+          { id: 114, seq: 78, title: "Sarapan/gorengan", cat: "Sarapan/gorengan", amount: -12000, meta: "20/11/2026" },
+          { id: 115, seq: 77, title: "Kopi", cat: "Kopi", amount: -10000, meta: "20/11/2026" },
+          { id: 116, seq: 76, title: "Paket data internet", cat: "Paket data internet", amount: -150000, meta: "09/11/2026" },
+          { id: 117, seq: 75, title: "Dana darurat", cat: "Dana darurat", amount: -200000, meta: "08/11/2026" },
+          { id: 118, seq: 74, title: "Kos", cat: "Kos", amount: -270000, meta: "07/11/2026" }
+        ]
       },
       loan: {
-        cashOnHand: 0,
-        pinjolDisbursed: 0,
-        pinjolFee: 0,
-        pinjolTotalPayable: 0,
-        monthlyInstallment: 0,
+        cashOnHand: 692000,
+        pinjolDisbursed: 5400000,
+        pinjolFee: 327999,
+        pinjolTotalPayable: 5727999,
+        monthlyInstallment: 1909333,
         paidInstallments: 0,
-        activeMemberPrincipal: 0,
-        remainingReceivable: 0,
-        netProfit: 0,
-        members: [],
-        pinjolLoans: [],
-        projection: []
+        activeMemberPrincipal: 6150000,
+        remainingReceivable: 6888000,
+        netProfit: 602001,
+        members: [
+          { id: 1, date: "12 Nov 2026", name: "Duta", principal: 1000000, bill: 1120000, due: "12 Des 2026", paid: 1120000, status: "Lunas" },
+          { id: 2, date: "12 Nov 2026", name: "Didi", principal: 1500000, bill: 1680000, due: "12 Des 2026", paid: 0, status: "Belum lunas" },
+          { id: 3, date: "17 Nov 2026", name: "Didi", principal: 750000, bill: 840000, due: "17 Des 2026", paid: 0, status: "Belum lunas" },
+          { id: 4, date: "20 Nov 2026", name: "Cak nur", principal: 2000000, bill: 2240000, due: "20 Des 2026", paid: 0, status: "Belum lunas" },
+          { id: 5, date: "21 Nov 2026", name: "Fandi", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 672000, status: "Lunas" },
+          { id: 6, date: "21 Nov 2026", name: "Amar", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 0, status: "Belum lunas" },
+          { id: 7, date: "25 Nov 2026", name: "Defit", principal: 200000, bill: 224000, due: "25 Des 2026", paid: 0, status: "Belum lunas" },
+          { id: 8, date: "01 Jan 2027", name: "Ripo", principal: 600000, bill: 672000, due: "31 Jan 2027", paid: 0, status: "Belum lunas" },
+          { id: 9, date: "01 Dec 2026", name: "Deca", principal: 500000, bill: 560000, due: "31 Dec 2026", paid: 0, status: "Belum lunas" }
+        ],
+        pinjolLoans: [
+          { date: "12 Nov 2026", principal: 1000000, tenor: 3, monthly: 354000, totalPay: 1062000, fee: 62000, remaining: 1062000, endDue: "12 Feb 2027" },
+          { date: "12 Nov 2026", principal: 1000000, tenor: 3, monthly: 354000, totalPay: 1062000, fee: 62000, remaining: 1062000, endDue: "12 Feb 2027" },
+          { date: "12 Nov 2026", principal: 2000000, tenor: 3, monthly: 706667, totalPay: 2120001, fee: 120001, remaining: 2120001, endDue: "12 Feb 2027" },
+          { date: "12 Nov 2026", principal: 600000, tenor: 3, monthly: 212000, totalPay: 636000, fee: 36000, remaining: 636000, endDue: "12 Feb 2027" },
+          { date: "12 Nov 2026", principal: 600000, tenor: 3, monthly: 212000, totalPay: 636000, fee: 36000, remaining: 636000, endDue: "12 Feb 2027" },
+          { date: "12 Nov 2026", principal: 200000, tenor: 3, monthly: 70666, totalPay: 211998, fee: 11998, remaining: 211998, endDue: "12 Feb 2027" }
+        ],
+        projection: [
+          { month: "Nov 2026", start: 0, in: 6900000, out: 6900000, end: 0, nextInst: 1909333, status: "Kurang untuk cicilan" },
+          { month: "Des 2026", start: 0, in: 7448000, out: 1909333, end: 5538667, nextInst: 1909333, status: "Aman" },
+          { month: "Jan 2027", start: 5538667, in: 672000, out: 2509333, end: 3701334, nextInst: 1909333, status: "Aman" },
+          { month: "Feb 2027", start: 3701334, in: 0, out: 1909333, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Mar 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Apr 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Mei 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Jun 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Jul 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Agu 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Sep 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
+          { month: "Okt 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" }
+        ]
       }
     };
 
@@ -429,15 +475,11 @@
       "#C2A878", "#6C8A7E", "#A67C68", "#88A096"
     ];
 
-    /**
-     * JANGAN DIISI jika file ini ditaruh di repositori publik (GitHub gratis).
-     * URL Sheet cukup ditempel lewat tombol "Atur Sumber Sheet" di HP; tersimpan hanya di perangkat Anda.
-     */
     const PRESET_PERSONAL_URL = "";
     const PRESET_LOAN_URL = "";
 
-    const SYNC_STORAGE_KEY = "keuangan_elegan_sync_config_v4";
-    const SNAPSHOT_STORAGE_KEY = "keuangan_elegan_live_snapshot_v4";
+    const SYNC_STORAGE_KEY = "keuangan_elegan_sync_config_v5";
+    const SNAPSHOT_STORAGE_KEY = "keuangan_elegan_live_snapshot_v5";
 
     function structuredCloneSafe(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -445,12 +487,15 @@
 
     function loadSyncConfig() {
       try {
-        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
+        const raw = localStorage.getItem(SYNC_STORAGE_KEY) || localStorage.getItem("keuangan_elegan_sync_config_v4");
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
             personalUrl: (parsed.personalUrl || PRESET_PERSONAL_URL || "").trim(),
+            personalBudgetUrl: (parsed.personalBudgetUrl || "").trim(),
             loanUrl: (parsed.loanUrl || PRESET_LOAN_URL || "").trim(),
+            loanSummaryUrl: (parsed.loanSummaryUrl || "").trim(),
+            loanPinjolUrl: (parsed.loanPinjolUrl || "").trim(),
             autoSyncOnOpen: parsed.autoSyncOnOpen !== undefined ? Boolean(parsed.autoSyncOnOpen) : true,
             lastSyncedAt: parsed.lastSyncedAt || null,
             lastSource: parsed.lastSource || "local"
@@ -459,7 +504,10 @@
       } catch (_) {}
       return {
         personalUrl: PRESET_PERSONAL_URL,
+        personalBudgetUrl: "",
         loanUrl: PRESET_LOAN_URL,
+        loanSummaryUrl: "",
+        loanPinjolUrl: "",
         autoSyncOnOpen: true,
         lastSyncedAt: null,
         lastSource: "local"
@@ -477,7 +525,7 @@
         const raw = localStorage.getItem(SNAPSHOT_STORAGE_KEY);
         if (!raw) return null;
         const parsed = JSON.parse(raw);
-        if (parsed && parsed.personal && parsed.loan) {
+        if (parsed && parsed.personal && parsed.loan && Array.isArray(parsed.personal.categories) && parsed.personal.categories.length > 0) {
           return parsed;
         }
       } catch (_) {}
@@ -576,10 +624,15 @@
       }
     }
 
+    function hasAnyConfiguredUrl() {
+      const s = appState.sync;
+      return Boolean(s.personalUrl || s.personalBudgetUrl || s.loanUrl || s.loanSummaryUrl || s.loanPinjolUrl);
+    }
+
     function updateSyncStatusIndicator() {
       const statusEl = document.getElementById("sync-status-text");
       const resetBtnLabel = document.getElementById("btn-reset-label");
-      const hasAnyUrl = Boolean(appState.sync.personalUrl || appState.sync.loanUrl);
+      const hasAnyUrl = hasAnyConfiguredUrl();
 
       if (resetBtnLabel) {
         resetBtnLabel.textContent = hasAnyUrl ? "Sync" : "Refresh";
@@ -604,13 +657,85 @@
     function parseNumberLoose(val, fallback = 0) {
       if (typeof val === "number" && Number.isFinite(val)) return Math.round(val);
       if (val === null || val === undefined) return fallback;
-      const cleaned = String(val)
+      const raw = String(val).trim();
+      if (!raw || raw === "-" || raw === "—") return fallback;
+      const isNegative = /^-|\(.*\)/.test(raw);
+      let cleaned = raw
         .replace(/Rp/gi, "")
-        .replace(/\s+/g, "")
-        .replace(/\.(?=\d{3}(?:\D|$))/g, "")
-        .replace(/,/g, ".");
+        .replace(/[()\s]/g, "")
+        .replace(/^-/, "");
+
+      if (/^\d{1,3}(\.\d{3})+(,\d+)?$/.test(cleaned)) {
+        cleaned = cleaned.replace(/\./g, "").replace(",", ".");
+      }
+      else if (/^\d{1,3}(,\d{3})+(\.\d+)?$/.test(cleaned)) {
+        cleaned = cleaned.replace(/,/g, "");
+      }
+      else if (/^\d+,\d+$/.test(cleaned)) {
+        cleaned = cleaned.replace(",", ".");
+      }
+
       const num = parseFloat(cleaned);
-      return Number.isFinite(num) ? Math.round(num) : fallback;
+      if (!Number.isFinite(num)) return fallback;
+      const rounded = Math.round(num);
+      return isNegative ? -Math.abs(rounded) : rounded;
+    }
+
+    function normalizeCategoryKey(name) {
+      return String(name || "")
+        .toLowerCase()
+        .replace(/\s+/g, " ")
+        .trim();
+    }
+
+    function isLikelyDateString(str) {
+      const s = String(str || "").trim();
+      if (!s) return false;
+      return (
+        /^\d{1,2}[\/\-]\d{1,2}([\/\-]\d{2,4})?(\s+\d{1,2}:\d{2}(:\d{2})?)?$/.test(s) ||
+        /^\d{4}[\/\-]\d{1,2}[\/\-]\d{1,2}/.test(s) ||
+        /^\d{1,2}\s+[A-Za-z]{3,9}(\s+\d{2,4})?$/.test(s)
+      );
+    }
+
+    function isHeaderOrTitleRow(cells) {
+      const joined = cells.map(c => String(c || "").trim().toLowerCase()).join(" | ");
+      if (!joined) return true;
+      const skipPatterns = [
+        "dashboard keuangan",
+        "anggaran bulanan",
+        "catatan transaksi",
+        "ringkasan perputaran",
+        "pinjaman ke member",
+        "pinjaman pinjol",
+        "perputaran bulanan",
+        "pemasukan lain",
+        "rincian anggaran",
+        "isi kolom",
+        "tanggal gajian",
+        "periode berjalan"
+      ];
+      if (skipPatterns.some(pat => joined.includes(pat))) return true;
+
+      const c0 = String(cells[0] || "").trim().toLowerCase();
+      const c1 = String(cells[1] || "").trim().toLowerCase();
+      if (
+        c0 === "kategori" ||
+        c0 === "tanggal" ||
+        c0 === "tgl" ||
+        c0 === "tanggal pinjam" ||
+        c0 === "tanggal cair" ||
+        c0 === "bulan" ||
+        c0 === "total" ||
+        c0 === "total anggaran" ||
+        c1 === "kategori" ||
+        c1 === "nama" ||
+        c1 === "anggaran" ||
+        c1 === "anggaran (rp)"
+      ) {
+        return true;
+      }
+      return false;
     }
 
     function parseCsvRows(csvText) {
@@ -652,56 +777,301 @@
       return rows;
     }
 
+    function applyPersonalCsvRows(next, rows) {
+      const defaultBudgetMap = new Map();
+      ORIGINAL_DATA.personal.categories.forEach(c => {
+        defaultBudgetMap.set(normalizeCategoryKey(c.name), c.budget);
+      });
+
+      const budgetRows = [];
+      const txRows = [];
+
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.length < 2) continue;
+
+        for (let k = 0; k < r.length - 1; k++) {
+          const lbl = String(r[k] || "").toLowerCase();
+          if (lbl.includes("periode berjalan") && r[k + 1]) {
+            const endStr = r[k + 3] || r[k + 2] || "";
+            next.period = endStr && endStr !== "s/d" ? `${r[k + 1]} – ${endStr}` : String(r[k + 1]);
+          }
+          if ((lbl.includes("gaji / total anggaran") || lbl === "total anggaran") && r[k + 1]) {
+            const bVal = parseNumberLoose(r[k + 1], 0);
+            if (bVal > 0) next.salaryBudget = bVal;
+          }
+        }
+
+        if (isHeaderOrTitleRow(r)) continue;
+
+        const c0 = String(r[0] || "").trim();
+        const c1 = String(r[1] || "").trim();
+        const c2 = String(r[2] || "").trim();
+
+        if (isLikelyDateString(c0) && c1 && !Number.isNaN(parseNumberLoose(c2, NaN))) {
+          const nominal = Math.abs(parseNumberLoose(c2, 0));
+          if (nominal > 0) {
+            const ket = String(r[3] || "").trim();
+            const dateOnly = c0.split(" ")[0];
+            txRows.push({
+              id: 500 + i,
+              seq: i + 1,
+              title: ket || c1,
+              cat: c1,
+              amount: -nominal,
+              meta: dateOnly
+            });
+          }
+          continue;
+        }
+
+        if (c0 && !isLikelyDateString(c0) && !Number.isNaN(parseNumberLoose(c1, NaN))) {
+          const parsedBudget = parseNumberLoose(c1, 0);
+          const parsedSpent = !Number.isNaN(parseNumberLoose(c2, NaN)) ? parseNumberLoose(c2, 0) : 0;
+          if (/pemasukan lain|terpakai dari|saldo bersih|total sisa/i.test(c0)) continue;
+
+          const fallbackB = defaultBudgetMap.get(normalizeCategoryKey(c0)) || 0;
+          budgetRows.push({
+            id: `sheet-cat-${i}`,
+            name: c0,
+            budget: parsedBudget > 0 ? parsedBudget : fallbackB,
+            spent: Math.max(0, parsedSpent)
+          });
+        }
+      }
+
+      if (budgetRows.length > 0) {
+        next.categories = budgetRows;
+        const sumBudget = budgetRows.reduce((acc, c) => acc + c.budget, 0);
+        if (sumBudget > 0) {
+          next.salaryBudget = sumBudget;
+        } else if (next.salaryBudget <= 0) {
+          next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
+        }
+      }
+
+      if (txRows.length > 0) {
+        next.recentLogs = txRows;
+        next.txCount = txRows.length;
+
+        if (budgetRows.length === 0) {
+          const spentByCat = new Map();
+          txRows.forEach(tx => {
+            const key = normalizeCategoryKey(tx.cat);
+            spentByCat.set(key, (spentByCat.get(key) || 0) + Math.abs(tx.amount));
+          });
+
+          const baseCats = structuredCloneSafe(ORIGINAL_DATA.personal.categories);
+          const knownKeys = new Set(baseCats.map(c => normalizeCategoryKey(c.name)));
+
+          baseCats.forEach(c => {
+            const key = normalizeCategoryKey(c.name);
+            c.spent = spentByCat.get(key) || 0;
+          });
+
+          spentByCat.forEach((val, key) => {
+            if (!knownKeys.has(key)) {
+              baseCats.push({
+                id: `extra-${key}`,
+                name: key.charAt(0).toUpperCase() + key.slice(1),
+                budget: 0,
+                spent: val
+              });
+            }
+          });
+
+          next.categories = baseCats;
+          if (next.salaryBudget <= 0) {
+            next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
+          }
+        }
+      }
+    }
+
     function mergePersonalPayload(basePersonal, payload) {
       const next = structuredCloneSafe(basePersonal);
       const src = payload && payload.personal ? payload.personal : payload;
       if (!src || typeof src !== "object") return next;
 
       if (src.period) next.period = String(src.period);
-      if (src.salaryBudget !== undefined) next.salaryBudget = parseNumberLoose(src.salaryBudget, next.salaryBudget);
+      if (src.salaryBudget !== undefined) {
+        const sb = parseNumberLoose(src.salaryBudget, next.salaryBudget);
+        if (sb > 0) next.salaryBudget = sb;
+      }
       if (src.otherIncome !== undefined) next.otherIncome = parseNumberLoose(src.otherIncome, next.otherIncome);
       if (src.otherIncomeUsed !== undefined) next.otherIncomeUsed = parseNumberLoose(src.otherIncomeUsed, next.otherIncomeUsed);
       if (src.txCount !== undefined) next.txCount = parseNumberLoose(src.txCount, next.txCount);
 
       if (Array.isArray(src.categories) && src.categories.length > 0) {
-        next.categories = src.categories.map((c, idx) => ({
-          id: c.id || `cat-${idx}`,
-          name: String(c.name || c.kategori || `Pos ${idx + 1}`),
-          budget: parseNumberLoose(c.budget ?? c.anggaran, 0),
-          spent: parseNumberLoose(c.spent ?? c.terpakai, 0)
-        }));
+        const defaultBudgetMap = new Map();
+        ORIGINAL_DATA.personal.categories.forEach(c => {
+          defaultBudgetMap.set(normalizeCategoryKey(c.name), c.budget);
+        });
+
+        const cleanCats = src.categories
+          .filter(c => {
+            const nm = String(c.name || c.kategori || "").trim().toLowerCase();
+            return nm && nm !== "kategori" && nm !== "total" && nm !== "total anggaran";
+          })
+          .map((c, idx) => {
+            const name = String(c.name || c.kategori || `Pos ${idx + 1}`).trim();
+            const rawB = parseNumberLoose(c.budget ?? c.anggaran, 0);
+            const fallbackB = defaultBudgetMap.get(normalizeCategoryKey(name)) || 0;
+            return {
+              id: c.id || `cat-${idx}`,
+              name,
+              budget: rawB > 0 ? rawB : fallbackB,
+              spent: Math.max(0, parseNumberLoose(c.spent ?? c.terpakai, 0))
+            };
+          });
+
+        if (cleanCats.length > 0) {
+          next.categories = cleanCats;
+          const totalB = cleanCats.reduce((acc, c) => acc + c.budget, 0);
+          if (totalB > 0) next.salaryBudget = totalB;
+        }
       }
 
       if (Array.isArray(src.recentLogs) && src.recentLogs.length > 0) {
         next.recentLogs = src.recentLogs.map((item, idx) => ({
           id: item.id || idx + 1,
           seq: parseNumberLoose(item.seq, idx + 1),
-          title: String(item.title || item.keterangan || "Transaksi"),
+          title: String(item.title || item.keterangan || item.kategori || "Transaksi"),
           cat: String(item.cat || item.kategori || "Umum"),
-          amount: parseNumberLoose(item.amount ?? item.nominal, 0),
-          meta: String(item.meta || "Keuangan_Pintasan_v4")
+          amount: -Math.abs(parseNumberLoose(item.amount ?? item.nominal, 0)),
+          meta: String(item.meta || item.tanggal || "Keuangan_Pintasan_v4")
         }));
       }
 
       if (Array.isArray(src.rows) && src.rows.length > 0) {
-        const first = src.rows[0].map(x => String(x).toLowerCase());
-        const startIdx = first.some(h => h.includes("kategori") || h.includes("anggaran") || h.includes("nominal")) ? 1 : 0;
-        const parsedCats = [];
-        for (let i = startIdx; i < src.rows.length; i++) {
-          const r = src.rows[i];
-          if (r.length >= 3 && !Number.isNaN(parseNumberLoose(r[1], NaN))) {
-            parsedCats.push({
-              id: `sheet-cat-${i}`,
-              name: r[0] || `Pos ${i}`,
-              budget: parseNumberLoose(r[1], 0),
-              spent: parseNumberLoose(r[2], 0)
-            });
-          }
-        }
-        if (parsedCats.length > 0) next.categories = parsedCats;
+        applyPersonalCsvRows(next, src.rows);
       }
 
       return next;
+    }
+
+    function applyLoanCsvRows(next, rows) {
+      const parsedMembers = [];
+      const parsedPinjols = [];
+      const parsedProjection = [];
+
+      for (let i = 0; i < rows.length; i++) {
+        const r = rows[i];
+        if (!r || r.length < 2) continue;
+
+        const c0 = String(r[0] || "").trim();
+        const c1 = String(r[1] || "").trim();
+        const c0Low = c0.toLowerCase();
+
+        if (c0Low.includes("kas di tangan") && r[1] !== undefined) {
+          next.cashOnHand = parseNumberLoose(r[1], next.cashOnHand);
+          continue;
+        }
+        if (c0Low.includes("sisa tagihan member") && r[1] !== undefined) {
+          next.remainingReceivable = parseNumberLoose(r[1], next.remainingReceivable);
+          continue;
+        }
+        if (c0Low.includes("sisa cicilan pinjol") && r[1] !== undefined) {
+          next.pinjolTotalPayable = parseNumberLoose(r[1], next.pinjolTotalPayable);
+          continue;
+        }
+        if (c0Low.includes("estimasi untung bersih") && r[1] !== undefined) {
+          next.netProfit = parseNumberLoose(r[1], next.netProfit);
+          continue;
+        }
+        if (c0Low.includes("uang pinjol cair") && r[1] !== undefined) {
+          next.pinjolDisbursed = parseNumberLoose(r[1], next.pinjolDisbursed);
+          continue;
+        }
+
+        if (isHeaderOrTitleRow(r)) continue;
+
+        if (isLikelyDateString(c0) && c1 && Number.isNaN(parseNumberLoose(c1, NaN))) {
+          const principal = parseNumberLoose(r[2], 0);
+          const bill = parseNumberLoose(r[3], Math.round(principal * 1.12));
+          const due = String(r[4] || "-").trim();
+          const paid = parseNumberLoose(r[5], 0);
+          const sisaCell = r[6] !== undefined && r[6] !== "" ? parseNumberLoose(r[6], Math.max(0, bill - paid)) : Math.max(0, bill - paid);
+          const rawStatus = String(r[7] || (sisaCell <= 0 && bill > 0 ? "Lunas" : "Belum lunas")).trim();
+          const isLunas = (/lunas/i.test(rawStatus) && !/belum/i.test(rawStatus)) || (bill > 0 && sisaCell <= 0);
+
+          if (principal > 0 || bill > 0) {
+            parsedMembers.push({
+              id: 300 + i,
+              date: c0,
+              name: c1,
+              principal,
+              bill,
+              due,
+              paid: isLunas ? bill : paid,
+              status: isLunas ? "Lunas" : "Belum lunas"
+            });
+          }
+          continue;
+        }
+
+        if (isLikelyDateString(c0) && !Number.isNaN(parseNumberLoose(c1, NaN)) && r.length >= 6) {
+          const principal = parseNumberLoose(c1, 0);
+          const tenor = parseNumberLoose(r[2], 3);
+          const monthly = parseNumberLoose(r[3], 0);
+          const totalPay = parseNumberLoose(r[5], monthly * tenor);
+          const fee = parseNumberLoose(r[6], Math.max(0, totalPay - principal));
+          const remaining = parseNumberLoose(r[7], totalPay);
+          const endDue = String(r[8] || "12 Feb 2027").trim();
+
+          if (principal > 0) {
+            parsedPinjols.push({
+              date: c0,
+              principal,
+              tenor,
+              monthly,
+              totalPay,
+              fee,
+              remaining,
+              endDue
+            });
+          }
+          continue;
+        }
+
+        if (/^(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)\s+\d{4}$/i.test(c0) && r.length >= 5) {
+          const startVal = parseNumberLoose(r[1], 0);
+          const inVal = parseNumberLoose(r[2], 0);
+          const outVal = parseNumberLoose(r[3], 0);
+          const endVal = parseNumberLoose(r[4], 0);
+          const nextInstVal = parseNumberLoose(r[5], 0);
+          const statusStr = String(r[6] || (endVal >= nextInstVal ? "Aman" : "Kurang untuk cicilan")).trim();
+
+          parsedProjection.push({
+            month: c0,
+            start: startVal,
+            in: inVal,
+            out: outVal,
+            end: endVal,
+            nextInst: nextInstVal,
+            status: statusStr
+          });
+        }
+      }
+
+      if (parsedMembers.length > 0) {
+        next.members = parsedMembers;
+        const active = parsedMembers.filter(m => m.status !== "Lunas" && Math.max(0, m.bill - m.paid) > 0);
+        next.remainingReceivable = active.reduce((sum, m) => sum + Math.max(0, m.bill - m.paid), 0);
+        next.activeMemberPrincipal = active.reduce((sum, m) => sum + m.principal, 0);
+      }
+
+      if (parsedPinjols.length > 0) {
+        next.pinjolLoans = parsedPinjols;
+        next.pinjolDisbursed = parsedPinjols.reduce((sum, p) => sum + p.principal, 0);
+        next.monthlyInstallment = parsedPinjols.reduce((sum, p) => sum + p.monthly, 0);
+        next.pinjolTotalPayable = parsedPinjols.reduce((sum, p) => sum + p.remaining, 0);
+        next.pinjolFee = parsedPinjols.reduce((sum, p) => sum + p.fee, 0);
+      }
+
+      if (parsedProjection.length > 0) {
+        next.projection = parsedProjection;
+      }
     }
 
     function mergeLoanPayload(baseLoan, payload) {
@@ -737,6 +1107,19 @@
         });
       }
 
+      if (Array.isArray(src.pinjolLoans) && src.pinjolLoans.length > 0) {
+        next.pinjolLoans = src.pinjolLoans.map(pj => ({
+          date: String(pj.date || "12 Nov 2026"),
+          principal: parseNumberLoose(pj.principal, 0),
+          tenor: parseNumberLoose(pj.tenor, 3),
+          monthly: parseNumberLoose(pj.monthly, 0),
+          totalPay: parseNumberLoose(pj.totalPay, 0),
+          fee: parseNumberLoose(pj.fee, 0),
+          remaining: parseNumberLoose(pj.remaining, 0),
+          endDue: String(pj.endDue || "12 Feb 2027")
+        }));
+      }
+
       if (Array.isArray(src.projection) && src.projection.length > 0) {
         next.projection = src.projection.map(x => {
           const endVal = parseNumberLoose(x.end ?? x.saldo, 0);
@@ -751,6 +1134,10 @@
             status: String(x.status || (endVal >= nextInstVal ? "Aman" : "Kurang untuk cicilan"))
           };
         });
+      }
+
+      if (Array.isArray(src.rows) && src.rows.length > 0) {
+        applyLoanCsvRows(next, src.rows);
       }
 
       return next;
@@ -773,10 +1160,14 @@
 
     async function syncFromSheets(options = {}) {
       const { silent = false, forceFallbackReset = false } = options;
-      const pUrl = appState.sync.personalUrl.trim();
-      const lUrl = appState.sync.loanUrl.trim();
+      const s = appState.sync;
+      const pUrl = s.personalUrl.trim();
+      const pBudgetUrl = s.personalBudgetUrl.trim();
+      const lUrl = s.loanUrl.trim();
+      const lSumUrl = s.loanSummaryUrl.trim();
+      const lPinjolUrl = s.loanPinjolUrl.trim();
 
-      if (!pUrl && !lUrl) {
+      if (!hasAnyConfiguredUrl()) {
         if (forceFallbackReset) {
           appState.data = structuredCloneSafe(ORIGINAL_DATA);
           try { localStorage.removeItem(SNAPSHOT_STORAGE_KEY); } catch (_) {}
@@ -786,7 +1177,7 @@
           closeDrawer();
           renderAll();
           if (!silent) {
-            showToast("Data Diperbarui", "Menampilkan data awal Keuangan_Pintasan_v4 & Pjmn fix.", "sage");
+            showToast("Data Diperbarui", "Menampilkan data acuan Keuangan_Pintasan_v4 & Pjmn fix.", "sage");
           }
         }
         return false;
@@ -801,15 +1192,51 @@
       const errors = [];
 
       try {
+        if (pBudgetUrl) {
+          try {
+            const respPB = await fetchSheetEndpoint(pBudgetUrl);
+            nextData.personal = respPB.kind === "json"
+              ? mergePersonalPayload(nextData.personal, respPB.value)
+              : mergePersonalPayload(nextData.personal, { rows: respPB.value });
+            anySuccess = true;
+          } catch (err) {
+            errors.push(`Tab Anggaran (${err.message || "gagal"})`);
+          }
+        }
+
         if (pUrl) {
           try {
             const respP = await fetchSheetEndpoint(pUrl);
             nextData.personal = respP.kind === "json"
-              ? mergePersonalPayload(ORIGINAL_DATA.personal, respP.value)
-              : mergePersonalPayload(ORIGINAL_DATA.personal, { rows: respP.value });
+              ? mergePersonalPayload(nextData.personal, respP.value)
+              : mergePersonalPayload(nextData.personal, { rows: respP.value });
             anySuccess = true;
           } catch (err) {
             errors.push(`Keuangan_Pintasan_v4 (${err.message || "gagal"})`);
+          }
+        }
+
+        if (lSumUrl) {
+          try {
+            const respLS = await fetchSheetEndpoint(lSumUrl);
+            nextData.loan = respLS.kind === "json"
+              ? mergeLoanPayload(nextData.loan, respLS.value)
+              : mergeLoanPayload(nextData.loan, { rows: respLS.value });
+            anySuccess = true;
+          } catch (err) {
+            errors.push(`Tab Ringkasan Pjmn (${err.message || "gagal"})`);
+          }
+        }
+
+        if (lPinjolUrl) {
+          try {
+            const respLP = await fetchSheetEndpoint(lPinjolUrl);
+            nextData.loan = respLP.kind === "json"
+              ? mergeLoanPayload(nextData.loan, respLP.value)
+              : mergeLoanPayload(nextData.loan, { rows: respLP.value });
+            anySuccess = true;
+          } catch (err) {
+            errors.push(`Tab Pinjol (${err.message || "gagal"})`);
           }
         }
 
@@ -817,8 +1244,8 @@
           try {
             const respL = await fetchSheetEndpoint(lUrl);
             nextData.loan = respL.kind === "json"
-              ? mergeLoanPayload(ORIGINAL_DATA.loan, respL.value)
-              : mergeLoanPayload(ORIGINAL_DATA.loan, { rows: respL.value });
+              ? mergeLoanPayload(nextData.loan, respL.value)
+              : mergeLoanPayload(nextData.loan, { rows: respL.value });
             anySuccess = true;
           } catch (err) {
             errors.push(`Pjmn fix (${err.message || "gagal"})`);
@@ -864,22 +1291,47 @@
       const s = appState.sync;
       const lastStr = s.lastSyncedAt ? new Date(s.lastSyncedAt).toLocaleString("id-ID") : "Belum pernah";
       openDrawer("Sumber Data & Auto-Sync Sheet", `
-        <form id="sync-config-form" class="space-y-2.5 text-[11px]">
+        <form id="sync-config-form" class="space-y-2.5 text-[11px] max-h-[65vh] overflow-y-auto scroll-slim pr-1">
           <div class="rounded-xl bg-champagne/10 border border-champagne/25 px-2.5 py-2 text-[10px] text-slate-200 leading-relaxed">
-            Masukkan URL Google Apps Script / CSV / GViz untuk <strong>Keuangan_Pintasan_v4</strong> dan <strong>Pjmn fix</strong>. Jika dikosongkan, dashboard memakai data awal.
+            Tempel URL <strong>Google Apps Script</strong> (JSON semua tab sekaligus) atau URL <strong>CSV / GViz</strong> untuk <strong>Keuangan_Pintasan_v4</strong> dan <strong>Pjmn fix</strong>.
           </div>
+
           <div>
-            <label for="cfg-personal-url" class="block text-slate-300 font-semibold mb-1">URL Sheet / Apps Script — Keuangan_Pintasan_v4</label>
+            <label for="cfg-personal-url" class="block text-slate-300 font-semibold mb-1">1. URL Utama — Keuangan_Pintasan_v4 (Apps Script / Tab Transaksi)</label>
             <input id="cfg-personal-url" type="url" value="${s.personalUrl.replace(/"/g, "&quot;")}"
-              placeholder="https://script.google.com/macros/s/.../exec atau .../gviz/tq?tqx=out:csv"
+              placeholder="https://docs.google.com/spreadsheets/d/.../gviz/tq?tqx=out:csv&sheet=Transaksi"
               class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-[11px] font-mono text-white" />
           </div>
+
           <div>
-            <label for="cfg-loan-url" class="block text-slate-300 font-semibold mb-1">URL Sheet / Apps Script — Pjmn fix</label>
+            <label for="cfg-personal-budget-url" class="block text-slate-400 font-medium mb-1">1b. URL Tab Anggaran v4 (Opsional jika pakai CSV terpisah)</label>
+            <input id="cfg-personal-budget-url" type="url" value="${s.personalBudgetUrl.replace(/"/g, "&quot;")}"
+              placeholder=".../gviz/tq?tqx=out:csv&sheet=Anggaran"
+              class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-1.5 text-[11px] font-mono text-white" />
+          </div>
+
+          <div>
+            <label for="cfg-loan-url" class="block text-slate-300 font-semibold mb-1">2. URL Utama — Pjmn fix (Apps Script / Tab Member)</label>
             <input id="cfg-loan-url" type="url" value="${s.loanUrl.replace(/"/g, "&quot;")}"
-              placeholder="https://script.google.com/macros/s/.../exec atau .../gviz/tq?tqx=out:csv"
+              placeholder="https://docs.google.com/spreadsheets/d/.../gviz/tq?tqx=out:csv&sheet=Member"
               class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-2 text-[11px] font-mono text-white" />
           </div>
+
+          <div class="grid grid-cols-1 gap-2">
+            <div>
+              <label for="cfg-loan-summary-url" class="block text-slate-400 font-medium mb-1">2b. URL Tab Ringkasan Pjmn fix (Opsional untuk Kas di Tangan)</label>
+              <input id="cfg-loan-summary-url" type="url" value="${s.loanSummaryUrl.replace(/"/g, "&quot;")}"
+                placeholder=".../gviz/tq?tqx=out:csv&sheet=Ringkasan"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-1.5 text-[11px] font-mono text-white" />
+            </div>
+            <div>
+              <label for="cfg-loan-pinjol-url" class="block text-slate-400 font-medium mb-1">2c. URL Tab Pinjol Pjmn fix (Opsional untuk Sisa Pinjol)</label>
+              <input id="cfg-loan-pinjol-url" type="url" value="${s.loanPinjolUrl.replace(/"/g, "&quot;")}"
+                placeholder=".../gviz/tq?tqx=out:csv&sheet=Pinjol"
+                class="w-full rounded-xl bg-obsidian border border-white/15 px-3 py-1.5 text-[11px] font-mono text-white" />
+            </div>
+          </div>
+
           <label class="flex items-center justify-between gap-2 py-1.5 px-2.5 rounded-xl bg-black/25 border border-white/10">
             <span class="text-slate-200 font-medium">Auto-sinkron saat halaman dibuka / difokuskan</span>
             <input id="cfg-autosync" type="checkbox" ${s.autoSyncOnOpen ? "checked" : ""} class="accent-sage w-4 h-4" />
@@ -903,15 +1355,18 @@
         form.addEventListener("submit", (e) => {
           e.preventDefault();
           appState.sync.personalUrl = document.getElementById("cfg-personal-url").value.trim();
+          appState.sync.personalBudgetUrl = document.getElementById("cfg-personal-budget-url").value.trim();
           appState.sync.loanUrl = document.getElementById("cfg-loan-url").value.trim();
+          appState.sync.loanSummaryUrl = document.getElementById("cfg-loan-summary-url").value.trim();
+          appState.sync.loanPinjolUrl = document.getElementById("cfg-loan-pinjol-url").value.trim();
           appState.sync.autoSyncOnOpen = document.getElementById("cfg-autosync").checked;
           saveSyncConfig();
           closeDrawer();
-          if (appState.sync.personalUrl || appState.sync.loanUrl) {
+          if (hasAnyConfiguredUrl()) {
             syncFromSheets({ silent: false, forceFallbackReset: false });
           } else {
             updateSyncStatusIndicator();
-            showToast("Pengaturan Disimpan", "URL kosong: memakai data Keuangan_Pintasan_v4 & Pjmn fix.", "sage");
+            showToast("Pengaturan Disimpan", "URL kosong: memakai data acuan Keuangan_Pintasan_v4 & Pjmn fix.", "sage");
           }
         });
       }
@@ -920,7 +1375,10 @@
       if (clearBtn) {
         clearBtn.addEventListener("click", () => {
           appState.sync.personalUrl = "";
+          appState.sync.personalBudgetUrl = "";
           appState.sync.loanUrl = "";
+          appState.sync.loanSummaryUrl = "";
+          appState.sync.loanPinjolUrl = "";
           appState.sync.lastSyncedAt = null;
           appState.sync.lastSource = "local";
           saveSyncConfig();
@@ -931,7 +1389,7 @@
 
     function handleRefreshClick() {
       closeDrawer();
-      if (appState.sync.personalUrl || appState.sync.loanUrl) {
+      if (hasAnyConfiguredUrl()) {
         syncFromSheets({ silent: false, forceFallbackReset: false });
       } else {
         syncFromSheets({ silent: false, forceFallbackReset: true });
@@ -940,12 +1398,13 @@
 
     function computePersonalSummary() {
       const p = appState.data.personal;
+      const effectiveBudget = p.salaryBudget > 0 ? p.salaryBudget : ORIGINAL_DATA.personal.salaryBudget;
       const totalSpent = p.categories.reduce((acc, c) => acc + c.spent, 0);
-      const remainingBudget = p.salaryBudget - totalSpent;
-      const remPct = p.salaryBudget > 0 ? Math.min(100, Math.max(0, (remainingBudget / p.salaryBudget) * 100)) : 0;
+      const remainingBudget = effectiveBudget - totalSpent;
+      const remPct = effectiveBudget > 0 ? Math.min(100, Math.max(0, (remainingBudget / effectiveBudget) * 100)) : 0;
       const remSortedCats = [...p.categories].sort((a, b) => (b.budget - b.spent) - (a.budget - a.spent));
       const biggestRemCat = remSortedCats[0] ? remSortedCats[0].name : "-";
-      return { totalSpent, remainingBudget, remPct, biggestRemCat };
+      return { effectiveBudget, totalSpent, remainingBudget, remPct, biggestRemCat };
     }
 
     function getActiveUnpaidMembers() {
@@ -1044,13 +1503,13 @@
 
       document.getElementById("p-period-badge").textContent = p.period;
       document.getElementById("p-remaining-hero").textContent = formatRp(s.remainingBudget);
-      document.getElementById("p-spent-label").textContent = `Terpakai: ${formatRp(s.totalSpent)} dari ${formatRp(p.salaryBudget)}`;
-      document.getElementById("p-budget-label").textContent = `Anggaran: ${formatRp(p.salaryBudget)}`;
+      document.getElementById("p-spent-label").textContent = `Terpakai: ${formatRp(s.totalSpent)} dari ${formatRp(s.effectiveBudget)}`;
+      document.getElementById("p-budget-label").textContent = `Anggaran: ${formatRp(s.effectiveBudget)}`;
       document.getElementById("p-rem-pct-label").textContent = `Sisa: ${s.remPct.toFixed(1)}%`;
       document.getElementById("p-progress-bar").style.width = `${s.remPct.toFixed(1)}%`;
 
       document.getElementById("p-net-mini").textContent = formatRp(s.remainingBudget);
-      document.getElementById("p-avail-mini").textContent = formatRp(p.salaryBudget);
+      document.getElementById("p-avail-mini").textContent = formatRp(s.effectiveBudget);
       document.getElementById("p-other-mini").textContent = formatRp(s.totalSpent);
       document.getElementById("p-top-cat").textContent = `Sisa terbesar: ${s.biggestRemCat}`;
 
@@ -1168,8 +1627,11 @@
 
     function renderAll() {
       const pSum = computePersonalSummary();
+      const lSum = computeLoanSummary();
       document.getElementById("pill-personal-val").textContent = formatRp(pSum.remainingBudget);
+      document.getElementById("pill-personal-sub").textContent = `Anggaran ${formatRp(pSum.effectiveBudget)}`;
       document.getElementById("pill-loan-val").textContent = formatRp(appState.data.loan.cashOnHand);
+      document.getElementById("pill-loan-sub").textContent = `Piutang ${formatRp(lSum.remainingReceivable)}`;
       document.getElementById("pill-loan-val").className = `text-sm font-bold mt-0.5 tabular-nums ${
         appState.data.loan.cashOnHand < 0 ? "text-coral" : "text-champagne"
       }`;
@@ -1265,7 +1727,7 @@
         const l = appState.data.loan;
         const summaryText = [
           `[Keuangan_Pintasan_v4 | ${appState.data.personal.period}]`,
-          `Sisa Anggaran: ${formatRp(pSum.remainingBudget)} (Anggaran ${formatRp(appState.data.personal.salaryBudget)} | Terpakai ${formatRp(pSum.totalSpent)})`,
+          `Sisa Anggaran: ${formatRp(pSum.remainingBudget)} (Anggaran ${formatRp(pSum.effectiveBudget)} | Terpakai ${formatRp(pSum.totalSpent)})`,
           `[Pjmn fix]`,
           `Kas di Tangan: ${formatRp(l.cashOnHand)} | Sisa Piutang Member: ${formatRp(lSum.remainingReceivable)} (${lSum.activeMembers.length} aktif)`,
           `Sisa Pinjol: ${formatRp(l.pinjolTotalPayable)} | Kas Bisa Diputar: ${formatRp(lSum.freeCashAfterInstallment)} | Est. Untung: ${formatRp(l.netProfit)}`
@@ -1332,9 +1794,14 @@
 
     window.addEventListener("DOMContentLoaded", () => {
       bindEvents();
+      if (hasAnyConfiguredUrl() && appState.sync.lastSource === "live") {
+        const badge = document.getElementById("sim-badge");
+        badge.textContent = "Live Sheet";
+        badge.className = "px-2 py-0.5 rounded-full text-[10px] font-semibold bg-sage/15 text-sage border border-sage/30 shrink-0";
+      }
       renderAll();
       updateSyncStatusIndicator();
-      if (appState.sync.autoSyncOnOpen && (appState.sync.personalUrl || appState.sync.loanUrl)) {
+      if (appState.sync.autoSyncOnOpen && hasAnyConfiguredUrl()) {
         syncFromSheets({ silent: true, forceFallbackReset: false });
       }
     });
@@ -1343,7 +1810,7 @@
       if (
         document.visibilityState === "visible" &&
         appState.sync.autoSyncOnOpen &&
-        (appState.sync.personalUrl || appState.sync.loanUrl)
+        hasAnyConfiguredUrl()
       ) {
         syncFromSheets({ silent: true, forceFallbackReset: false });
       }
