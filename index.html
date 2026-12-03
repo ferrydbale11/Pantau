@@ -9,6 +9,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Keuangan" />
   <meta name="robots" content="noindex, nofollow" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="icon" href="apple-touch-icon.png" />
   <title>Keuangan & Pinjaman — Dashboard Pantauan</title>
@@ -189,8 +192,8 @@
           <span>Kas Pinjaman</span>
           <span class="px-1.5 py-0.5 rounded bg-black/30 text-[9px] text-champagne">Pjmn fix</span>
         </div>
-        <p id="pill-loan-val" class="text-sm font-extrabold text-champagne mt-0.5 tabular-nums">Rp 772.000</p>
-        <p id="pill-loan-sub" class="text-[10px] text-slate-400 truncate">Piutang Rp 6.888.000</p>
+        <p id="pill-loan-val" class="text-sm font-extrabold text-champagne mt-0.5 tabular-nums">Rp 496.000</p>
+        <p id="pill-loan-sub" class="text-[10px] text-slate-400 truncate">Piutang Rp 7.224.000</p>
       </button>
     </section>
 
@@ -281,7 +284,7 @@
         <div class="flex items-start justify-between gap-2">
           <div>
             <p class="text-[10px] uppercase tracking-wider text-champagne font-bold">Kas di Tangan &bull; Pjmn fix</p>
-            <p id="l-cash-hero" class="text-2xl font-extrabold text-champagne tracking-tight mt-0.5 tabular-nums">Rp 772.000</p>
+            <p id="l-cash-hero" class="text-2xl font-extrabold text-champagne tracking-tight mt-0.5 tabular-nums">Rp 496.000</p>
             <p class="text-[10px] text-slate-400 mt-0.5 tabular-nums">Terpisah dari uang pribadi &bull; Mode pantau</p>
           </div>
           <span class="px-2 py-1 rounded-xl bg-sage/15 border border-sage/30 text-[10px] font-semibold text-sage shrink-0">
@@ -292,7 +295,7 @@
         <div class="grid grid-cols-3 gap-1.5 text-center tabular-nums">
           <div class="mini-card rounded-xl p-2 border border-sage/25">
             <p class="text-[9px] text-sage font-semibold">Sisa Piutang</p>
-            <p id="l-receivable-mini" class="text-[11px] font-extrabold text-white mt-0.5">Rp 6.888.000</p>
+            <p id="l-receivable-mini" class="text-[11px] font-extrabold text-white mt-0.5">Rp 7.224.000</p>
           </div>
           <div class="mini-card rounded-xl p-2">
             <p class="text-[9px] text-slate-400">Sisa Pinjol</p>
@@ -300,13 +303,13 @@
           </div>
           <div class="mini-card rounded-xl p-2">
             <p class="text-[9px] text-slate-400">Kas Bisa Diputar</p>
-            <p id="l-free-mini" class="text-[11px] font-semibold text-coral mt-0.5">-Rp 4.955.999</p>
+            <p id="l-free-mini" class="text-[11px] font-semibold text-coral mt-0.5">-Rp 5.231.999</p>
           </div>
         </div>
 
         <div class="flex items-center justify-between gap-2 text-[10px] text-slate-300 bg-black/25 rounded-xl px-2.5 py-1.5 border border-white/5 tabular-nums">
           <span>Cicilan/bln: <strong id="l-monthly-inst" class="text-white">Rp 1.909.333</strong> (s/d 12 Feb 27)</span>
-          <span>Est. untung: <strong id="l-profit" class="text-sage">Rp 782.001</strong></span>
+          <span>Est. untung: <strong id="l-profit" class="text-sage">Rp 842.001</strong></span>
         </div>
       </div>
 
@@ -326,7 +329,7 @@
         <div class="flex items-center justify-between gap-2 mb-2">
           <div>
             <h2 class="text-xs font-bold text-white">Sisa Tagihan Member Aktif</h2>
-            <p class="text-[10px] text-slate-400">Yang sudah lunas otomatis tidak ditampilkan</p>
+            <p class="text-[10px] text-slate-400">Hanya menampilkan baris berstatus Belum lunas</p>
           </div>
           <span id="l-active-count" class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-champagne/15 text-champagne tabular-nums shrink-0">7 aktif</span>
         </div>
@@ -424,26 +427,27 @@
         ]
       },
       loan: {
-        cashOnHand: 772000,
+        cashOnHand: 496000,
         pinjolDisbursed: 5400000,
         pinjolFee: 327999,
         pinjolTotalPayable: 5727999,
         monthlyInstallment: 1909333,
         paidInstallments: 0,
-        activeMemberPrincipal: 6150000,
-        remainingReceivable: 6888000,
-        netProfit: 782001,
+        activeMemberPrincipal: 6450000,
+        remainingReceivable: 7224000,
+        netProfit: 842001,
         members: [
-          { id: 1, date: "12 Nov 2026", name: "Duta", principal: 1000000, bill: 1120000, due: "12 Des 2026", paid: 1120000, status: "Lunas" },
-          { id: 2, date: "02 Nov 2026", name: "Didi A", principal: 1500000, bill: 1680000, due: "02 Dec 2026", paid: 1680000, status: "Lunas" },
-          { id: 3, date: "17 Nov 2026", name: "Didi", principal: 750000, bill: 840000, due: "17 Des 2026", paid: 0, status: "Belum lunas" },
-          { id: 4, date: "20 Nov 2026", name: "Cak nur", principal: 2000000, bill: 2240000, due: "20 Des 2026", paid: 0, status: "Belum lunas" },
-          { id: 5, date: "21 Nov 2026", name: "Fandi", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 672000, status: "Lunas" },
-          { id: 6, date: "21 Nov 2026", name: "Amar", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 0, status: "Belum lunas" },
-          { id: 7, date: "25 Nov 2026", name: "Defit", principal: 200000, bill: 224000, due: "25 Des 2026", paid: 0, status: "Belum lunas" },
-          { id: 8, date: "01 Jan 2027", name: "Ripo", principal: 600000, bill: 672000, due: "31 Jan 2027", paid: 0, status: "Belum lunas" },
-          { id: 9, date: "01 Dec 2026", name: "Deca", principal: 500000, bill: 560000, due: "31 Dec 2026", paid: 0, status: "Belum lunas" },
-          { id: 10, date: "03 Dec 2026", name: "Didii", principal: 1500000, bill: 1680000, due: "02 Jan 2027", paid: 0, status: "Belum lunas" }
+          { id: 1, date: "12 Nov 2026", name: "Duta", principal: 1000000, bill: 1120000, due: "12 Des 2026", paid: 1120000, sisa: 0, status: "Lunas" },
+          { id: 2, date: "02 Nov 2026", name: "Didi A", principal: 1500000, bill: 1680000, due: "02 Dec 2026", paid: 1680000, sisa: 0, status: "Lunas" },
+          { id: 3, date: "17 Nov 2026", name: "Didi", principal: 750000, bill: 840000, due: "17 Des 2026", paid: 0, sisa: 840000, status: "Belum lunas" },
+          { id: 4, date: "20 Nov 2026", name: "Cak nur", principal: 2000000, bill: 2240000, due: "20 Des 2026", paid: 0, sisa: 2240000, status: "Belum lunas" },
+          { id: 5, date: "21 Nov 2026", name: "Fandi", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 672000, sisa: 0, status: "Lunas" },
+          { id: 6, date: "21 Nov 2026", name: "Amar", principal: 600000, bill: 672000, due: "21 Des 2026", paid: 0, sisa: 672000, status: "Belum lunas" },
+          { id: 7, date: "25 Nov 2026", name: "Defit", principal: 200000, bill: 224000, due: "25 Des 2026", paid: 224000, sisa: 0, status: "Lunas" },
+          { id: 8, date: "01 Jan 2027", name: "Ripo", principal: 600000, bill: 672000, due: "31 Jan 2027", paid: 0, sisa: 672000, status: "Belum lunas" },
+          { id: 9, date: "01 Dec 2026", name: "Deca", principal: 500000, bill: 560000, due: "31 Dec 2026", paid: 0, sisa: 560000, status: "Belum lunas" },
+          { id: 10, date: "03 Dec 2026", name: "Didii", principal: 1500000, bill: 1680000, due: "02 Jan 2027", paid: 0, sisa: 1680000, status: "Belum lunas" },
+          { id: 11, date: "03 Dec 2026", name: "Asu", principal: 500000, bill: 560000, due: "02 Jan 2027", paid: 0, sisa: 560000, status: "Belum lunas" }
         ],
         pinjolLoans: [
           { date: "12 Nov 2026", principal: 1000000, tenor: 3, monthly: 354000, totalPay: 1062000, fee: 62000, remaining: 1062000, endDue: "12 Feb 2027" },
@@ -456,16 +460,16 @@
         projection: [
           { month: "Nov 2026", start: 0, in: 6900000, out: 6900000, end: 0, nextInst: 1909333, status: "Kurang untuk cicilan" },
           { month: "Des 2026", start: 0, in: 5768000, out: 1909333, end: 3858667, nextInst: 1909333, status: "Aman" },
-          { month: "Jan 2027", start: 3858667, in: 2352000, out: 2509333, end: 3701334, nextInst: 1909333, status: "Aman" },
-          { month: "Feb 2027", start: 3701334, in: 0, out: 1909333, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Mar 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Apr 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Mei 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Jun 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Jul 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Agu 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Sep 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" },
-          { month: "Okt 2027", start: 1792001, in: 0, out: 0, end: 1792001, nextInst: 0, status: "Aman" }
+          { month: "Jan 2027", start: 3858667, in: 2912000, out: 2509333, end: 4261334, nextInst: 1909333, status: "Aman" },
+          { month: "Feb 2027", start: 4261334, in: 0, out: 1909333, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Mar 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Apr 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Mei 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Jun 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Jul 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Agu 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Sep 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" },
+          { month: "Okt 2027", start: 2352001, in: 0, out: 0, end: 2352001, nextInst: 0, status: "Aman" }
         ]
       }
     };
@@ -479,8 +483,20 @@
     const PRESET_PERSONAL_URL = "";
     const PRESET_LOAN_URL = "";
 
-    const SYNC_STORAGE_KEY = "keuangan_elegan_sync_config_v6";
-    const SNAPSHOT_STORAGE_KEY = "keuangan_elegan_live_snapshot_v6";
+    const SYNC_STORAGE_KEY = "keuangan_elegan_sync_config_v7";
+    const SNAPSHOT_STORAGE_KEY = "keuangan_elegan_live_snapshot_v7";
+
+    function purgeLegacyStorageKeys() {
+      const legacyKeys = [
+        "keuangan_elegan_sync_config_v5",
+        "keuangan_elegan_live_snapshot_v5",
+        "keuangan_elegan_sync_config_v6",
+        "keuangan_elegan_live_snapshot_v6"
+      ];
+      legacyKeys.forEach((k) => {
+        try { localStorage.removeItem(k); } catch (_) {}
+      });
+    }
 
     function structuredCloneSafe(obj) {
       return JSON.parse(JSON.stringify(obj));
@@ -488,7 +504,7 @@
 
     function loadSyncConfig() {
       try {
-        const raw = localStorage.getItem(SYNC_STORAGE_KEY) || localStorage.getItem("keuangan_elegan_sync_config_v5");
+        const raw = localStorage.getItem(SYNC_STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           return {
@@ -539,6 +555,8 @@
       } catch (_) {}
     }
 
+    purgeLegacyStorageKeys();
+
     const appState = {
       wallet: "personal",
       hideAmounts: false,
@@ -568,7 +586,7 @@
       clearTimeout(toastTimer);
       toastTimer = setTimeout(() => {
         box.classList.add("hidden");
-      }, 2600);
+      }, 3400);
     }
 
     function toggleHideAmounts() {
@@ -690,7 +708,8 @@
     function isPaidOffStatus(statusStr) {
       const s = String(statusStr || "").trim().toLowerCase();
       if (!s) return false;
-      return /\blunas\b/.test(s) && !/belum\s+lunas/.test(s);
+      if (s.includes("belum")) return false;
+      return /\blunas\b/.test(s);
     }
 
     function isLikelyDateString(str) {
@@ -718,7 +737,8 @@
         "rincian anggaran",
         "isi kolom",
         "tanggal gajian",
-        "periode berjalan"
+        "periode berjalan",
+        "biaya ke member"
       ];
       if (skipPatterns.some(pat => joined.includes(pat))) return true;
 
@@ -1033,30 +1053,35 @@
 
         if (isHeaderOrTitleRow(r)) continue;
 
-        if (isLikelyDateString(c0) && c1 && Number.isNaN(parseNumberLoose(c1, NaN))) {
+        // Tab Member: A=Tanggal pinjam, B=Nama, C=Pokok, D=Total tagihan, E=Jatuh tempo, F=Sudah dibayar, G=Sisa, H=Status
+        if (c1 && Number.isNaN(parseNumberLoose(c1, NaN)) && r.length >= 4) {
           const principal = parseNumberLoose(r[2], 0);
           const bill = parseNumberLoose(r[3], Math.round(principal * 1.12));
           const due = String(r[4] || "-").trim();
           const paid = parseNumberLoose(r[5], 0);
-          const sisaCell = r[6] !== undefined && r[6] !== "" ? parseNumberLoose(r[6], Math.max(0, bill - paid)) : Math.max(0, bill - paid);
-          const rawStatus = String(r[7] || (sisaCell <= 0 && bill > 0 ? "Lunas" : "Belum lunas")).trim();
-          const isLunas = isPaidOffStatus(rawStatus) || (bill > 0 && sisaCell <= 0);
+          const sisaCell = r[6] !== undefined && r[6] !== ""
+            ? parseNumberLoose(r[6], Math.max(0, bill - paid))
+            : Math.max(0, bill - paid);
+          const statusCol = String(r[7] || "").trim();
 
           if (principal > 0 || bill > 0) {
+            const isLunas = statusCol ? isPaidOffStatus(statusCol) : (bill > 0 && sisaCell <= 0);
             parsedMembers.push({
               id: 300 + i,
-              date: c0,
+              date: c0 || "-",
               name: c1,
               principal,
               bill,
               due,
               paid: isLunas ? Math.max(paid, bill) : paid,
+              sisa: isLunas ? 0 : Math.max(0, sisaCell),
               status: isLunas ? "Lunas" : "Belum lunas"
             });
+            continue;
           }
-          continue;
         }
 
+        // Tab Pinjol
         if (isLikelyDateString(c0) && !Number.isNaN(parseNumberLoose(c1, NaN)) && r.length >= 6) {
           const principal = parseNumberLoose(c1, 0);
           const tenor = parseNumberLoose(r[2], 3);
@@ -1081,6 +1106,7 @@
           continue;
         }
 
+        // Tab Perputaran Bulanan
         if (/^(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)\s+\d{4}$/i.test(c0) && r.length >= 5) {
           const startVal = parseNumberLoose(r[1], 0);
           const inVal = parseNumberLoose(r[2], 0);
@@ -1103,8 +1129,8 @@
 
       if (parsedMembers.length > 0) {
         next.members = parsedMembers;
-        const active = parsedMembers.filter(m => !isPaidOffStatus(m.status) && Math.max(0, m.bill - m.paid) > 0);
-        next.remainingReceivable = active.reduce((sum, m) => sum + Math.max(0, m.bill - m.paid), 0);
+        const active = parsedMembers.filter(m => !isPaidOffStatus(m.status));
+        next.remainingReceivable = active.reduce((sum, m) => sum + (m.sisa !== undefined ? m.sisa : Math.max(0, m.bill - m.paid)), 0);
         next.activeMemberPrincipal = active.reduce((sum, m) => sum + m.principal, 0);
       }
 
@@ -1141,8 +1167,9 @@
         next.members = src.members.map((m, idx) => {
           const bill = parseNumberLoose(m.bill ?? m.tagihan, 0);
           const paid = parseNumberLoose(m.paid ?? m.terbayar, 0);
-          const rawStatus = String(m.status || (paid >= bill && bill > 0 ? "Lunas" : "Belum lunas"));
-          const lunas = isPaidOffStatus(rawStatus) || (bill > 0 && paid >= bill);
+          const sisa = m.sisa !== undefined ? parseNumberLoose(m.sisa, Math.max(0, bill - paid)) : Math.max(0, bill - paid);
+          const rawStatus = String(m.status || "").trim();
+          const lunas = rawStatus ? isPaidOffStatus(rawStatus) : (bill > 0 && sisa <= 0);
           return {
             id: m.id || idx + 1,
             date: String(m.date || m.tanggal || "-"),
@@ -1151,6 +1178,7 @@
             bill,
             due: String(m.due || m.tempo || "-"),
             paid: lunas ? Math.max(paid, bill) : paid,
+            sisa: lunas ? 0 : Math.max(0, sisa),
             status: lunas ? "Lunas" : "Belum lunas"
           };
         });
@@ -1201,6 +1229,9 @@
       }
       const text = await res.text();
       const trimmed = text.trim();
+      if (trimmed.startsWith("<!DOCTYPE") || trimmed.startsWith("<html")) {
+        throw new Error("Sheet masih privat (ubah Share ke Anyone with the link)");
+      }
       if (trimmed.startsWith("{") || trimmed.startsWith("[")) {
         return { kind: "json", value: JSON.parse(trimmed) };
       }
@@ -1315,9 +1346,9 @@
 
           if (!silent) {
             if (errors.length > 0) {
-              showToast("Sync Sebagian", `Sebagian gagal: ${errors.join(", ")}.`, "gold");
+              showToast("Sync Sebagian", `Gagal: ${errors.join(", ")}.`, "gold");
             } else {
-              showToast("Tersinkron ke Sheet", "Angka terbaru berhasil dimuat dari Sheet Anda.", "sage");
+              showToast("Tersinkron ke Sheet", "Status Lunas & Belum lunas terbaru berhasil dimuat.", "sage");
             }
           }
           return true;
@@ -1327,7 +1358,7 @@
         saveSyncConfig();
         renderAll();
         if (!silent) {
-          showToast("Gagal Ambil Sheet", "Memakai data lokal/cache terakhir. Periksa URL Sheet.", "coral");
+          showToast("Gagal Ambil Sheet", errors[0] || "Periksa izin Share Sheet (Anyone with the link).", "coral");
         }
         return false;
       } finally {
@@ -1456,14 +1487,9 @@
       return { effectiveBudget, totalSpent, remainingBudget, remPct, biggestRemCat };
     }
 
+    // Patokan tunggal: hanya baca status Lunas vs Belum lunas
     function getActiveUnpaidMembers() {
-      return (appState.data.loan.members || []).filter(m => {
-        if (isPaidOffStatus(m.status)) return false;
-        const bill = Number(m.bill) || 0;
-        const paid = Number(m.paid) || 0;
-        const rem = Math.max(0, bill - paid);
-        return rem > 0;
-      });
+      return (appState.data.loan.members || []).filter(m => !isPaidOffStatus(m.status));
     }
 
     function getActivePinjolLoans() {
@@ -1477,7 +1503,10 @@
       const l = appState.data.loan;
       const activeMembers = getActiveUnpaidMembers();
       const activePinjols = getActivePinjolLoans();
-      const remainingReceivable = activeMembers.reduce((sum, m) => sum + Math.max(0, m.bill - m.paid), 0);
+      const remainingReceivable = activeMembers.reduce((sum, m) => {
+        const s = m.sisa !== undefined ? Number(m.sisa) : Math.max(0, Number(m.bill || 0) - Number(m.paid || 0));
+        return sum + Math.max(0, s);
+      }, 0);
       const activePinjolTotal = activePinjols.reduce((sum, pj) => sum + Math.max(0, pj.remaining || 0), 0);
       const freeCashAfterInstallment = l.cashOnHand - activePinjolTotal;
       const desProj = l.projection.find(x => x.month.startsWith("Des")) || l.projection[1] || { status: "Aman" };
@@ -1674,12 +1703,12 @@
       if (s.activeMembers.length === 0) {
         memberEl.innerHTML = `
           <div class="py-5 text-center text-[11px] text-slate-400">
-            Semua tagihan member sudah lunas.
+            Semua tagihan member sudah berstatus Lunas.
           </div>
         `;
       } else {
         memberEl.innerHTML = s.activeMembers.map(m => {
-          const rem = Math.max(0, m.bill - m.paid);
+          const rem = m.sisa !== undefined ? Number(m.sisa) : Math.max(0, Number(m.bill || 0) - Number(m.paid || 0));
           return `
             <div class="mini-card rounded-xl px-2.5 py-2 flex items-center justify-between gap-2">
               <div class="min-w-0">
@@ -1749,15 +1778,18 @@
           <div class="space-y-2 max-h-56 overflow-y-auto scroll-slim pr-1">
             ${active.length === 0
               ? `<p class="text-slate-400 text-[11px] py-2">Tidak ada tagihan member yang belum lunas.</p>`
-              : active.map(m => `
-                <div class="mini-card rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] tabular-nums">
-                  <div>
-                    <span class="font-bold text-white">${m.name}</span>
-                    <span class="text-slate-400 text-[10px]"> &bull; Tempo ${m.due}</span>
+              : active.map(m => {
+                const rem = m.sisa !== undefined ? Number(m.sisa) : Math.max(0, Number(m.bill || 0) - Number(m.paid || 0));
+                return `
+                  <div class="mini-card rounded-xl px-2.5 py-1.5 flex items-center justify-between gap-2 text-[11px] tabular-nums">
+                    <div>
+                      <span class="font-bold text-white">${m.name}</span>
+                      <span class="text-slate-400 text-[10px]"> &bull; Tempo ${m.due}</span>
+                    </div>
+                    <span class="font-bold text-champagne">${formatRp(rem)}</span>
                   </div>
-                  <span class="font-bold text-champagne">${formatRp(Math.max(0, m.bill - m.paid))}</span>
-                </div>
-              `).join("")
+                `;
+              }).join("")
             }
             <div class="pt-1 border-t border-white/10">
               <p class="text-[10px] font-semibold text-slate-300 mb-1">Pinjol Aktif (${pinjols.length} kontrak &bull; 3 bln s/d 12 Feb 2027)</p>
