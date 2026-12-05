@@ -482,6 +482,7 @@
 
     const PRESET_PERSONAL_URL = "";
     const PRESET_LOAN_URL = "";
+    const PAYDAY_DAY = 5;
 
     const SYNC_STORAGE_KEY = "keuangan_elegan_sync_config_v7";
     const SNAPSHOT_STORAGE_KEY = "keuangan_elegan_live_snapshot_v7";
@@ -500,6 +501,96 @@
 
     function structuredCloneSafe(obj) {
       return JSON.parse(JSON.stringify(obj));
+    }
+
+    function startOfDay(year, monthIndex, day) {
+      return new Date(year, monthIndex, day, 0, 0, 0, 0);
+    }
+
+    function getCycleRangeForDate(refDate = new Date(), paydayDay = PAYDAY_DAY) {
+      const d = refDate instanceof Date && !Number.isNaN(refDate.getTime()) ? refDate : new Date();
+      const y = d.getFullYear();
+      const m = d.getMonth();
+      const day = d.getDate();
+
+      let startDate;
+      if (day >= paydayDay) {
+        startDate = startOfDay(y, m, paydayDay);
+      } else {
+        startDate = startOfDay(y, m - 1, paydayDay);
+      }
+      const nextStartDate = startOfDay(startDate.getFullYear(), startDate.getMonth() + 1, paydayDay);
+      const endDate = new Date(nextStartDate.getTime() - 1);
+      return { startDate, endDate };
+    }
+
+    const MONTH_ID_SHORT = ["Jan", "Feb", "Mar", "Apr", "Mei", "Jun", "Jul", "Agu", "Sep", "Okt", "Nov", "Des"];
+
+    function formatShortIdDate(dateObj) {
+      const dd = String(dateObj.getDate()).padStart(2, "0");
+      const mmm = MONTH_ID_SHORT[dateObj.getMonth()];
+      const yyyy = dateObj.getFullYear();
+      return `${dd} ${mmm} ${yyyy}`;
+    }
+
+    function formatActivePeriodLabel(refDate = new Date()) {
+      const { startDate, endDate } = getCycleRangeForDate(refDate, PAYDAY_DAY);
+      return `${formatShortIdDate(startDate)} – ${formatShortIdDate(endDate)}`;
+    }
+
+    function parseFlexibleDate(dateStr) {
+      if (!dateStr) return null;
+      const raw = String(dateStr).trim().split(" ")[0];
+      if (!raw) return null;
+
+      let m = raw.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{2,4})$/);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10) - 1;
+        let year = parseInt(m[3], 10);
+        if (year < 100) year += 2000;
+        const dt = new Date(year, month, day, 12, 0, 0, 0);
+        if (!Number.isNaN(dt.getTime()) && dt.getMonth() === month && dt.getDate() === day) {
+          return dt;
+        }
+      }
+
+      m = raw.match(/^(\d{4})[\/\-](\d{1,2})[\/\-](\d{1,2})$/);
+      if (m) {
+        const year = parseInt(m[1], 10);
+        const month = parseInt(m[2], 10) - 1;
+        const day = parseInt(m[3], 10);
+        const dt = new Date(year, month, day, 12, 0, 0, 0);
+        if (!Number.isNaN(dt.getTime()) && dt.getMonth() === month && dt.getDate() === day) {
+          return dt;
+        }
+      }
+
+      const monthMap = {
+        jan: 0, feb: 1, mar: 2, apr: 3, mei: 4, may: 4,
+        jun: 5, jul: 6, agu: 7, aug: 7, sep: 8, okt: 9, oct: 9, nov: 10, des: 11, dec: 11
+      };
+      m = String(dateStr).trim().match(/^(\d{1,2})\s+([A-Za-z]{3,9})\s+(\d{4})$/);
+      if (m) {
+        const day = parseInt(m[1], 10);
+        const monKey = m[2].slice(0, 3).toLowerCase();
+        const year = parseInt(m[3], 10);
+        if (monthMap[monKey] !== undefined) {
+          const dt = new Date(year, monthMap[monKey], day, 12, 0, 0, 0);
+          if (!Number.isNaN(dt.getTime())) return dt;
+        }
+      }
+
+      return null;
+    }
+
+    function isDateInActivePeriod(dateStr, refDate = new Date()) {
+      const dt = parseFlexibleDate(dateStr);
+      if (!dt) return true;
+      const { startDate, endDate } = getCycleRangeForDate(refDate, PAYDAY_DAY);
+      const startDay = new Date(startDate.getFullYear(), startDate.getMonth(), startDate.getDate(), 0, 0, 0, 0);
+      const endDay = new Date(endDate.getFullYear(), endDate.getMonth(), endDate.getDate(), 23, 59, 59, 999);
+      return dt.getTime() >= startDay.getTime() && dt.getTime() <= endDay.getTime();
     }
 
     function loadSyncConfig() {
@@ -802,6 +893,50 @@
       return rows;
     }
 
+    function recalculateCategoriesFromActiveTransactions(next, txRows) {
+      const defaultBudgetMap = new Map();
+      ORIGINAL_DATA.personal.categories.forEach(c => {
+        defaultBudgetMap.set(normalizeCategoryKey(c.name), c.budget);
+      });
+
+      const baseCats = (next.categories && next.categories.length > 0)
+        ? next.categories.map(c => ({
+            ...c,
+            budget: parseNumberLoose(c.budget, 0) > 0
+              ? parseNumberLoose(c.budget, 0)
+              : (defaultBudgetMap.get(normalizeCategoryKey(c.name)) || 0),
+            spent: 0
+          }))
+        : structuredCloneSafe(ORIGINAL_DATA.personal.categories).map(c => ({ ...c, spent: 0 }));
+
+      const activeTx = (txRows || []).filter(tx => isDateInActivePeriod(tx.meta));
+      const spentByCat = new Map();
+      activeTx.forEach(tx => {
+        const key = normalizeCategoryKey(tx.cat);
+        spentByCat.set(key, (spentByCat.get(key) || 0) + Math.abs(Number(tx.amount) || 0));
+      });
+
+      const knownKeys = new Set(baseCats.map(c => normalizeCategoryKey(c.name)));
+      baseCats.forEach(c => {
+        c.spent = spentByCat.get(normalizeCategoryKey(c.name)) || 0;
+      });
+
+      spentByCat.forEach((val, key) => {
+        if (!knownKeys.has(key)) {
+          baseCats.push({
+            id: `extra-${key}`,
+            name: key.charAt(0).toUpperCase() + key.slice(1),
+            budget: 0,
+            spent: val
+          });
+        }
+      });
+
+      next.categories = baseCats;
+      next.period = formatActivePeriodLabel(new Date());
+      next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
+    }
+
     function applyPersonalCsvRows(next, rows) {
       const defaultBudgetMap = new Map();
       ORIGINAL_DATA.personal.categories.forEach(c => {
@@ -817,10 +952,6 @@
 
         for (let k = 0; k < r.length - 1; k++) {
           const lbl = String(r[k] || "").toLowerCase();
-          if (lbl.includes("periode berjalan") && r[k + 1]) {
-            const endStr = r[k + 3] || r[k + 2] || "";
-            next.period = endStr && endStr !== "s/d" ? `${r[k + 1]} – ${endStr}` : String(r[k + 1]);
-          }
           if ((lbl.includes("gaji / total anggaran") || lbl === "total anggaran") && r[k + 1]) {
             const bVal = parseNumberLoose(r[k + 1], 0);
             if (bVal > 0) next.salaryBudget = bVal;
@@ -908,36 +1039,9 @@
       if (txRows.length > 0) {
         next.recentLogs = txRows;
         next.txCount = txRows.length;
-
-        if (budgetRows.length === 0) {
-          const spentByCat = new Map();
-          txRows.forEach(tx => {
-            const key = normalizeCategoryKey(tx.cat);
-            spentByCat.set(key, (spentByCat.get(key) || 0) + Math.abs(tx.amount));
-          });
-
-          const baseCats = structuredCloneSafe(ORIGINAL_DATA.personal.categories);
-          const knownKeys = new Set(baseCats.map(c => normalizeCategoryKey(c.name)));
-
-          baseCats.forEach(c => {
-            const key = normalizeCategoryKey(c.name);
-            c.spent = spentByCat.get(key) || 0;
-          });
-
-          spentByCat.forEach((val, key) => {
-            if (!knownKeys.has(key)) {
-              baseCats.push({
-                id: `extra-${key}`,
-                name: key.charAt(0).toUpperCase() + key.slice(1),
-                budget: 0,
-                spent: val
-              });
-            }
-          });
-
-          next.categories = baseCats;
-          next.salaryBudget = ORIGINAL_DATA.personal.salaryBudget;
-        }
+        recalculateCategoriesFromActiveTransactions(next, txRows);
+      } else {
+        next.period = formatActivePeriodLabel(new Date());
       }
     }
 
@@ -946,7 +1050,6 @@
       const src = payload && payload.personal ? payload.personal : payload;
       if (!src || typeof src !== "object") return next;
 
-      if (src.period) next.period = String(src.period);
       if (src.salaryBudget !== undefined) {
         const sb = parseNumberLoose(src.salaryBudget, next.salaryBudget);
         if (sb > 0) next.salaryBudget = sb;
@@ -1008,6 +1111,9 @@
             meta: metaStr.split(" ")[0]
           };
         });
+        recalculateCategoriesFromActiveTransactions(next, next.recentLogs);
+      } else {
+        next.period = formatActivePeriodLabel(new Date());
       }
 
       if (Array.isArray(src.rows) && src.rows.length > 0) {
@@ -1053,7 +1159,6 @@
 
         if (isHeaderOrTitleRow(r)) continue;
 
-        // Tab Member: A=Tanggal pinjam, B=Nama, C=Pokok, D=Total tagihan, E=Jatuh tempo, F=Sudah dibayar, G=Sisa, H=Status
         if (c1 && Number.isNaN(parseNumberLoose(c1, NaN)) && r.length >= 4) {
           const principal = parseNumberLoose(r[2], 0);
           const bill = parseNumberLoose(r[3], Math.round(principal * 1.12));
@@ -1081,7 +1186,6 @@
           }
         }
 
-        // Tab Pinjol
         if (isLikelyDateString(c0) && !Number.isNaN(parseNumberLoose(c1, NaN)) && r.length >= 6) {
           const principal = parseNumberLoose(c1, 0);
           const tenor = parseNumberLoose(r[2], 3);
@@ -1106,7 +1210,6 @@
           continue;
         }
 
-        // Tab Perputaran Bulanan
         if (/^(Jan|Feb|Mar|Apr|Mei|May|Jun|Jul|Agu|Aug|Sep|Okt|Oct|Nov|Des|Dec)\s+\d{4}$/i.test(c0) && r.length >= 5) {
           const startVal = parseNumberLoose(r[1], 0);
           const inVal = parseNumberLoose(r[2], 0);
@@ -1479,7 +1582,12 @@
     function computePersonalSummary() {
       const p = appState.data.personal;
       const effectiveBudget = ORIGINAL_DATA.personal.salaryBudget;
-      const totalSpent = p.categories.reduce((acc, c) => acc + c.spent, 0);
+      const hasTxLogs = Array.isArray(p.recentLogs) && p.recentLogs.length > 0;
+      const totalSpent = hasTxLogs
+        ? p.recentLogs
+            .filter(tx => isDateInActivePeriod(tx.meta))
+            .reduce((acc, tx) => acc + Math.abs(Number(tx.amount) || 0), 0)
+        : p.categories.reduce((acc, c) => acc + (Number(c.spent) || 0), 0);
       const remainingBudget = effectiveBudget - totalSpent;
       const remPct = effectiveBudget > 0 ? Math.min(100, Math.max(0, (remainingBudget / effectiveBudget) * 100)) : 0;
       const remSortedCats = [...p.categories].sort((a, b) => (b.budget - b.spent) - (a.budget - a.spent));
@@ -1487,7 +1595,6 @@
       return { effectiveBudget, totalSpent, remainingBudget, remPct, biggestRemCat };
     }
 
-    // Patokan tunggal: hanya baca status Lunas vs Belum lunas
     function getActiveUnpaidMembers() {
       return (appState.data.loan.members || []).filter(m => !isPaidOffStatus(m.status));
     }
@@ -1592,8 +1699,9 @@
     function renderPersonal() {
       const p = appState.data.personal;
       const s = computePersonalSummary();
+      const activePeriodText = formatActivePeriodLabel(new Date());
 
-      document.getElementById("p-period-badge").textContent = p.period;
+      document.getElementById("p-period-badge").textContent = activePeriodText;
       document.getElementById("p-remaining-hero").textContent = formatRp(s.remainingBudget);
       document.getElementById("p-spent-label").textContent = `Terpakai: ${formatRp(s.totalSpent)} dari ${formatRp(s.effectiveBudget)}`;
       document.getElementById("p-budget-label").textContent = `Anggaran: ${formatRp(s.effectiveBudget)}`;
@@ -1607,9 +1715,23 @@
 
       renderDonutSvg(s.remPct);
 
+      const hasTxLogs = Array.isArray(p.recentLogs) && p.recentLogs.length > 0;
+      const activeSpentByCat = new Map();
+      if (hasTxLogs) {
+        p.recentLogs
+          .filter(tx => isDateInActivePeriod(tx.meta))
+          .forEach(tx => {
+            const key = normalizeCategoryKey(tx.cat);
+            activeSpentByCat.set(key, (activeSpentByCat.get(key) || 0) + Math.abs(Number(tx.amount) || 0));
+          });
+      }
+
       const catListEl = document.getElementById("p-category-list");
       catListEl.innerHTML = p.categories.map((c, idx) => {
-        const rem = c.budget - c.spent;
+        const spentForPeriod = hasTxLogs
+          ? (activeSpentByCat.get(normalizeCategoryKey(c.name)) || 0)
+          : (Number(c.spent) || 0);
+        const rem = c.budget - spentForPeriod;
         const remRatio = c.budget > 0 ? Math.min(100, Math.max(0, Math.round((rem / c.budget) * 100))) : 0;
         const color = PALETTE[idx % PALETTE.length];
         return `
@@ -1621,7 +1743,7 @@
               </span>
               <span class="shrink-0 text-right">
                 <strong class="text-white font-extrabold">Sisa ${formatRp(rem)}</strong>
-                <span class="text-slate-500 text-[9px]">/ ${formatRp(c.spent)}</span>
+                <span class="text-slate-500 text-[9px]">/ ${formatRp(spentForPeriod)}</span>
               </span>
             </div>
             <div class="w-full h-1 rounded-full bg-white/5 overflow-hidden">
@@ -1748,7 +1870,25 @@
 
     function openSpecialMenu(menuKey) {
       if (menuKey === "sisa-kategori") {
-        const cats = [...appState.data.personal.categories].sort((a, b) => (b.budget - b.spent) - (a.budget - a.spent));
+        const p = appState.data.personal;
+        const hasTxLogs = Array.isArray(p.recentLogs) && p.recentLogs.length > 0;
+        const activeSpentByCat = new Map();
+        if (hasTxLogs) {
+          p.recentLogs
+            .filter(tx => isDateInActivePeriod(tx.meta))
+            .forEach(tx => {
+              const key = normalizeCategoryKey(tx.cat);
+              activeSpentByCat.set(key, (activeSpentByCat.get(key) || 0) + Math.abs(Number(tx.amount) || 0));
+            });
+        }
+        const cats = p.categories
+          .map(c => ({
+            ...c,
+            spent: hasTxLogs
+              ? (activeSpentByCat.get(normalizeCategoryKey(c.name)) || 0)
+              : (Number(c.spent) || 0)
+          }))
+          .sort((a, b) => (b.budget - b.spent) - (a.budget - a.spent));
         openDrawer("Sisa per Kategori (Keuangan_Pintasan_v4)", `
           <div class="space-y-1.5 max-h-56 overflow-y-auto scroll-slim pr-1 tabular-nums">
             ${cats.map(c => {
@@ -1837,7 +1977,7 @@
         const lSum = computeLoanSummary();
         const l = appState.data.loan;
         const summaryText = [
-          `[Keuangan_Pintasan_v4 | ${appState.data.personal.period}]`,
+          `[Keuangan_Pintasan_v4 | ${formatActivePeriodLabel(new Date())}]`,
           `Sisa Anggaran: ${formatRp(pSum.remainingBudget)} (Anggaran ${formatRp(pSum.effectiveBudget)} | Terpakai ${formatRp(pSum.totalSpent)})`,
           `[Pjmn fix]`,
           `Kas di Tangan: ${formatRp(l.cashOnHand)} | Sisa Piutang Member: ${formatRp(lSum.remainingReceivable)} (${lSum.activeMembers.length} aktif)`,
